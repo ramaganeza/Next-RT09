@@ -57,7 +57,9 @@ function alKey(a){const t=String(a||"").toUpperCase(),m=t.match(/HIDUP\s*BARU\s*
 const byAlamat=(a,b)=>{if(!a.alamat!==!b.alamat)return a.alamat?-1:1;const x=alKey(a.alamat),y=alKey(b.alamat);for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]<y[i]?-1:1;return x[4].localeCompare(y[4],"id",{numeric:true})||(a.kepala||"").localeCompare(b.kepala||"")};
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2800)}
 function upsert(arr,o){const i=arr.findIndex(x=>x.id===o.id);i>=0?arr[i]=o:arr.push(o)}
-async function put(path,data){try{await S.db.doc(path).set(data)}catch(e){throw new Error(e&&e.code==="invalid_argument"?"Anda tidak memiliki izin mengubah data (perlu akses Editor).":"Gagal menyimpan ("+(e&&e.code||"error")+"). Coba lagi.")}}
+const DEMO=!!window.__DEMO;window.__premium=f=>premium(f);
+function premium(fitur){const P=window.RT_PREMIUM||{};modal(`<h3>Fitur Premium</h3><p style="margin:8px 0">${esc(fitur)} tersedia pada <b>paket layanan lengkap</b>. Mode demo hanya untuk mencoba tampilan dan alur kerja dengan data contoh.</p><div class="card" style="margin:10px 0"><b>Yang didapat di paket lengkap</b><ul class="small" style="padding-left:18px;margin-top:6px;display:grid;gap:3px"><li>Dipasang di RT/RW Anda dengan data milik sendiri</li><li>Identitas, pejabat, logo, dan tanda tangan sesuai wilayah Anda</li><li>Unduh surat PDF, ekspor dan impor Excel</li><li>Tambah data tanpa batas</li></ul></div><p class="small muted">${esc(P.ajakan||"Tertarik? Hubungi pengelola aplikasi.")} ${P.kontak?"<b>"+esc(P.kontak)+"</b>":""}</p><div class="mact"><button class="btn pri" id="mc">Mengerti</button></div>`);$("#mc").onclick=closeM}
+async function put(path,data){try{await S.db.doc(path).set(data)}catch(e){if(e&&e.code==="demo_limit")throw new Error(e.message);throw new Error(e&&e.code==="invalid_argument"?"Anda tidak memiliki izin mengubah data (perlu akses Editor).":"Gagal menyimpan ("+(e&&e.code||"error")+"). Coba lagi.")}}
 async function del(path){try{await S.db.doc(path).delete()}catch(e){throw new Error("Gagal menghapus.")}}
 
 /* ---- jadwal pertemuan ---- */
@@ -92,7 +94,7 @@ function confirmM(text,yes,label="Ya, lanjutkan"){modal(`<h3>Konfirmasi</h3><p s
 
 /* ---- tampilan ---- */
 function head(){return `<div class="top"><div class="brand"><img class="logo" src="${LG()}" alt="Logo"><div><b>${esc(BN())}</b><span>Kel. ${esc(S.set.kelurahan)}, ${esc(S.set.kota)}</span></div></div>
- <span class="pill ${S.admin?"p-gold":"p-mute"}">${S.admin?"Pengurus (dapat mengubah) · v45":"Hanya lihat"}</span>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm lob" data-signout="1" aria-label="Keluar dari akun" title="Keluar">${ic("out")}<span>Keluar</span></button>`:""}</div>`}
+ <span class="pill ${S.admin?"p-gold":"p-mute"}">${S.admin?"Pengurus (dapat mengubah) · v46":"Hanya lihat"}</span>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm lob" data-signout="1" aria-label="Keluar dari akun" title="Keluar">${ic("out")}<span>Keluar</span></button>`:""}</div>`}
 function render(){
   const a=$("#app");applyTema();
   if(!S.db&&MODE==="pengurus"){a.innerHTML=vLogin();bind7();return}
@@ -299,7 +301,7 @@ async function saveSetup(p){try{const n={...S.set,...p};await put("pengaturan/rt
 function setupCard(s){const st=s.setup||{},ts=[["id","Identitas & wilayah","RT, RW, kelurahan, kecamatan, kota, kode pos",!!st.id],["pejabat","Pejabat & tanda tangan","Nama Ketua RT/RW, TTD, tempat surat",!!st.pejabat],["brand","Logo & nama aplikasi","Logo, nama aplikasi, sambutan",!!st.brand||!!BR().logo],["bayar","Rekening & WhatsApp Bendahara","Rekening, QRIS, nomor Bendahara",!!st.bayar||!!s.waBendahara],["iuran","Nominal iuran","Iuran Bapak-Bapak dan Ibu-Ibu",!!st.iuran],["jadwal","Jadwal pertemuan","Hari, pekan, dan jam",!!st.jadwal],["surat","Nomor & kode surat","Nomor berikutnya dan kode surat",!!st.surat],["profil","Visi, struktur & SOP","Profil untuk warga",!!s.visi||!!st.profil]],n=ts.filter(t=>t[3]).length;
   if(s.setupHide)return `<div style="grid-column:1/-1"><button class="btn sm" id="setupShow">Tampilkan checklist setelan awal</button></div>`;
   return `<div class="card sc setupc" style="grid-column:1/-1"><div class="row"><h3>Setelan awal · ${n} dari ${ts.length}</h3><span><button class="btn sm" id="setupHide">Sembunyikan</button></span></div><div class="pbar"><i style="width:${Math.round(n/ts.length*100)}%"></i></div><p class="small muted" style="margin:10px 0">Lengkapi langkah berikut agar aplikasi sesuai dengan RT/RW Anda. Berguna juga bagi RT/RW lain yang baru memakai aplikasi ini.</p><div class="stl">${ts.map(t=>`<div class="sti"><span class="stc ${t[3]?"ok":""}" aria-hidden="true">${t[3]?"✓":""}</span><div class="stm"><b>${t[1]}</b><span class="small muted">${t[2]}</span></div><button class="btn sm ${t[3]?"":"pri"}" ${t[0]==="bayar"||t[0]==="profil"?`data-stabgo="${t[0]}"`:`data-set="${t[0]}"`}>${t[3]?"Ubah":"Isi"}</button></div>`).join("")}</div><div class="sbtns"><button class="btn sm" id="setupAll">Tandai semua sudah benar</button></div></div>`}
-function setForm(kind){if(kind==="tema")return temaForm();
+function setForm(kind){if(kind==="tema")return temaForm();if(DEMO&&["id","pejabat","brand","surat"].includes(kind))return premium("Mengubah identitas, pejabat, logo, dan penomoran surat");
   const s=S.set,j=s.jadwal;
   const cfg={
    id:{title:"Identitas & pengurus",fields:[{id:"namaRT",label:"RT",value:s.namaRT,half:true},{id:"rw",label:"RW",value:s.rw,half:true},{id:"kelurahan",label:"Kelurahan",value:s.kelurahan,half:true},{id:"kota",label:"Kota",value:s.kota,half:true},{id:"kodepos",label:"Kode pos",value:s.kodepos,half:true},{id:"kecamatan",label:"Kecamatan",value:s.kecamatan,half:true},{id:"komplek",label:"Nama kompleks (kop surat)",value:s.komplek},{id:"ketuaRW",label:"Ketua RW (untuk tanda tangan surat; orang berbeda dari Bendahara RT)",value:s.ketuaRW},{id:"ketuaRWFoto",label:"Foto Ketua RW (opsional, kecil)",type:"img",value:s.ketuaRWFoto||"",max:200,lim:26000,hint:"Tampil di bagan struktur."},{id:"ketua",label:"Ketua RT",value:s.ketua},{id:"sekretaris",label:"Sekretaris",value:s.sekretaris},{id:"bendahara",label:"Bendahara",value:s.bendahara}],to:v=>v},
@@ -350,7 +352,7 @@ function suratBody(x){
 }
 function paperHtml(x){
   const b=suratBody(x),terbit=x.status==="terbit",k=kopLines();
-  return `<div class="paper"><div class="kop"><img src="${LG()}" alt=""><div>${k.map((l,i)=>`<div class="${i===0?"k1":""}">${esc(l)}</div>`).join("")}</div></div>
+  return `<div class="paper">${DEMO?`<div class="wmk">CONTOH · DEMO</div>`:""}<div class="kop"><img src="${LG()}" alt=""><div>${k.map((l,i)=>`<div class="${i===0?"k1":""}">${esc(l)}</div>`).join("")}</div></div>
   <h4>${b.judul}</h4><div class="nom">Nomor : ${terbit?esc(x.nomor):"<i>(diberi nomor saat disetujui)</i>"}</div>
   <p>${esc(b.intro)}</p><table class="pt">${b.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>: ${esc(r[1])}</td></tr>`).join("")}</table>
   <p style="white-space:pre-wrap">${esc(b.mid)}</p><p>${esc(b.outro)}</p>
@@ -530,7 +532,7 @@ function qurbanView(){
 async function qWrite(patch){try{if(!S.qur)S.qur={tahun:2027,penerima:{},pequrban:[]};await S.db.doc("qurban/2027").update(patch)}catch(e){toast("Gagal menyimpan ("+(e&&e.code||"error")+")")}}
 
 /* ---------- pengaturan tanda tangan ---------- */
-function ttdForm(kind){kind=kind==="rw"?"rw":"rt";const key=kind==="rw"?"rahasia/ttdrw":"rahasia/ttd",gk=kind==="rw"?"ttdRW":"ttd",cur=S[gk],nm=kind==="rw"?(S.set.ketuaRW||"Ketua RW"):(S.set.ketua||"Ketua RT");
+function ttdForm(kind){if(DEMO)return premium("Mengunggah tanda tangan digital");kind=kind==="rw"?"rw":"rt";const key=kind==="rw"?"rahasia/ttdrw":"rahasia/ttd",gk=kind==="rw"?"ttdRW":"ttd",cur=S[gk],nm=kind==="rw"?(S.set.ketuaRW||"Ketua RW"):(S.set.ketua||"Ketua RT");
   modal(`<h3>Tanda tangan ${kind==="rw"?"Ketua RW":"Ketua RT"}</h3><p class="small muted" style="margin:8px 0">Atas nama <b>${esc(nm)}</b>. Unggah gambar tanda tangan (PNG berlatar transparan paling baik). Gambar dikecilkan otomatis dan hanya tampil di surat yang sudah disetujui.</p>
   <div class="field"><input type="file" id="ttdf" accept="image/png,image/jpeg" aria-label="Berkas tanda tangan"></div>${cur?`<div class="field"><p class="small muted">Saat ini:</p><img src="${cur.data}" alt="Tanda tangan" style="height:60px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px"></div>`:""}
   <p class="err" id="merr"></p><div class="mact">${cur?`<button class="btn bad" id="ttdx">Hapus</button>`:""}<button class="btn" id="mc">Tutup</button></div>`);
@@ -572,7 +574,7 @@ function shellHtml(tabs,content){
   const main=tabs.slice(0,S.admin?4:3),more=tabs.slice(main.length);
   return `<div class="shell"><aside class="side" aria-label="Menu utama"><div class="brand"><img class="logo" src="${LG()}" alt="Logo"><div><b>${esc(BS())}</b><span>Kel. ${esc(S.set.kelurahan)}</span></div></div>
    ${S.admin?`<button class="sbtn" id="sbtn" aria-label="Cari">${ic("cari")}<span>Cari…</span><kbd>Ctrl K</kbd></button>`:""}
-   <nav class="snav">${tabs.map(t=>lk(t)).join("")}</nav>${albumA("alb",1)}<span class="pill ${S.admin?"p-gold":"p-mute"}" style="align-self:flex-start">${S.admin?"Pengurus (dapat mengubah) · v45":"Hanya lihat"}</span>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm" data-signout="1" style="align-self:flex-start">Keluar</button>`:""}</aside>
+   <nav class="snav">${tabs.map(t=>lk(t)).join("")}</nav>${albumA("alb",1)}<span class="pill ${S.admin?"p-gold":"p-mute"}" style="align-self:flex-start">${S.admin?"Pengurus (dapat mengubah) · v46":"Hanya lihat"}</span>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm" data-signout="1" style="align-self:flex-start">Keluar</button>`:""}</aside>
   <main class="mn ${S.anim?"anim":""}" id="mn"><div class="mtop"><div class="brand"><img class="logo" src="${LG()}" alt="Logo"><div><b>${esc(BS())}</b><span>${S.admin?"Pengurus":"Hanya lihat"}</span></div></div><span style="display:flex;gap:8px">${window.__mode?window.__mode.btn():""}${albumU()&&albumOk(albumU())?`<a class="ib" href="${esc(albumU())}" target="_blank" rel="noopener noreferrer" aria-label="Album foto">${ic("foto")}</a>`:""}${S.admin?`<button class="ib" id="sbtn2" aria-label="Cari">${ic("cari")}</button>`:""}${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm lob" data-signout="1" aria-label="Keluar dari akun" title="Keluar">${ic("out")}<span>Keluar</span></button>`:""}</span></div>${content}</main></div>
   <nav class="bnav" aria-label="Menu bawah">${main.map(t=>lk(t)).join("")}${more.length?`<button id="menuBtn" aria-label="Menu lainnya">${ic("menu")}<span>Menu</span>${more.some(t=>tabBadge(t[0]))?'<span class="bdg">!</span>':""}</button>`:""}</nav>`}
 function openMenu(){const tabs=TABS.filter(t=>(!t[2]||S.admin)&&!hid(t[0]));modal(`<div class="row"><h3>Menu</h3><button class="btn sm" id="mc">Tutup</button></div><div class="mgrid">${tabs.map(t=>`<a href="#${t[0]}" ${S.tab===t[0]?'aria-current="page"':""}>${ic(t[0])}<span>${t[1]}</span>${bdgH(t[0])}</a>`).join("")}${albumA("",1)}</div>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn" id="outM" style="width:100%;margin-top:12px">Keluar dari akun</button>`:""}`);$("#mc").onclick=closeM;const om=$("#outM");if(om)om.onclick=()=>window.RT_AUTH.signOut();document.querySelectorAll(".mgrid a").forEach(a=>a.addEventListener("click",()=>setTimeout(closeM,0)))}
@@ -758,7 +760,7 @@ function imgBind(el,f){if(!el)return;el._v=f.value||"";
   const pv=()=>{el.querySelector(".imgp").innerHTML=el._v?`<img src="${el._v}" alt="Pratinjau">`:'<span class="small muted">Belum ada gambar</span>';const a=el.querySelector(".imga"),o=a.querySelector("[data-imgx]");if(o)o.remove();if(el._v){const b=document.createElement("button");b.type="button";b.className="btn sm bad";b.dataset.imgx="1";b.textContent="Hapus";b.onclick=()=>{el._v="";pv()};a.appendChild(b)}};
   el.querySelector("input[type=file]").onchange=ev=>{const fl=ev.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{el._v=shrinkImg(im,f.max||900,.76,!!f.png,f.lim||190000);pv();const me=$("#merr");if(me)me.textContent=""};im.onerror=()=>{const me=$("#merr");if(me)me.textContent="Berkas bukan gambar yang valid."};im.src=r.result};r.readAsDataURL(fl)};pv()}
 function dataBlob(u){const p=String(u).split(","),m=(p[0].match(/:(.*?);/)||[])[1]||"image/jpeg",b=atob(p[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m})}
-async function saveImg(u,fn,title,text){
+async function saveImg(u,fn,title,text){if(DEMO)return premium("Membagikan atau mengunduh gambar poster");
   try{const blob=dataBlob(u);fn=fn.replace(/\.\w+$/,"")+"."+((blob.type.split("/")[1]||"jpeg").replace("jpeg","jpg"));const file=new File([blob],fn,{type:blob.type});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:title||S.set.namaRT,text:text||""});return}
     if(S.dl){await S.dl.save({filename:fn,data:blob});toast("Gambar disimpan");return}
@@ -862,7 +864,7 @@ function mapsForm(){openForm({title:"Tautan Google Maps",fields:[{id:"u",label:"
 /* ===================== TAHAP 17: berkas Excel / PDF / Word, pengeluaran, pengumuman ===================== */
 const FMT=[["xlsx","Excel (.xlsx)"],["pdf","PDF"],["doc","Word (.doc)"]];
 const numF=n=>typeof n==="number"?n.toLocaleString("id-ID"):String(n==null?"":n);
-async function saveBlob(fn,blob,ok){try{if(S.dl)await S.dl.save({filename:fn,data:blob});else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}toast(ok||"Berkas disimpan")}catch(e){if(!(e&&e.code==="declined"))toast("Gagal menyimpan berkas")}}
+async function saveBlob(fn,blob,ok){if(DEMO)return premium("Mengunduh berkas");try{if(S.dl)await S.dl.save({filename:fn,data:blob});else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}toast(ok||"Berkas disimpan")}catch(e){if(!(e&&e.code==="declined"))toast("Gagal menyimpan berkas")}}
 async function dsXlsx(ds){const X=await loadXLSX(),wb=X.utils.book_new();
   ds.sheets.forEach(sh=>{const ws=X.utils.aoa_to_sheet([sh.kolom,...sh.baris]);ws["!cols"]=sh.kolom.map((k,i)=>({wch:Math.min(46,Math.max(String(k).length,...sh.baris.map(r=>String(r[i]==null?"":r[i]).length))+2)}));X.utils.book_append_sheet(wb,ws,String(sh.nama).replace(/[\\/?*\[\]:]/g,"").slice(0,31))});
   return new Blob([X.write(wb,{type:"array",bookType:"xlsx"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
@@ -893,7 +895,7 @@ function berkasMenu(cfg){
   <p class="eyebrow2">Unduh sebagai</p><div class="fmtrow">${FMT.map(f=>`<button class="btn" data-fmt="${f[0]}">${f[1]}</button>`).join("")}</div>
   ${cfg.imp?`<p class="eyebrow2" style="margin-top:18px">Unggah perubahan</p><p class="small muted" style="margin:4px 0 10px">${esc(cfg.impInfo||"Ubah berkas Excel hasil unduhan, lalu unggah kembali. Sebelum disimpan, ringkasan perubahannya ditampilkan dahulu. Hanya Excel / CSV yang dapat dibaca kembali.")}</p><button class="btn pri" id="bUp">Pilih berkas Excel / CSV</button>`:`<p class="hint" style="margin-top:12px">Untuk mengubah data, gunakan tombol ubah di halaman ini.</p>`}`);
   $("#mc").onclick=closeM;
-  document.querySelectorAll("[data-fmt]").forEach(b=>b.onclick=async()=>{const f=b.dataset.fmt;try{toast("Menyiapkan berkas…");const ds=cfg.ds(),blob=f==="xlsx"?await dsXlsx(ds):f==="pdf"?dsPdf(ds):dsDoc(ds);await saveBlob(cfg.nama+"-"+iso(new Date())+"."+f,blob,"Berkas "+f.toUpperCase()+" disimpan")}catch(e){toast(e.message||"Gagal membuat berkas")}});
+  document.querySelectorAll("[data-fmt]").forEach(b=>b.onclick=async()=>{const f=b.dataset.fmt;if(DEMO)return premium("Mengunduh laporan Excel, PDF, atau Word");try{toast("Menyiapkan berkas…");const ds=cfg.ds(),blob=f==="xlsx"?await dsXlsx(ds):f==="pdf"?dsPdf(ds):dsDoc(ds);await saveBlob(cfg.nama+"-"+iso(new Date())+"."+f,blob,"Berkas "+f.toUpperCase()+" disimpan")}catch(e){toast(e.message||"Gagal membuat berkas")}});
   const up=$("#bUp");if(up)up.onclick=()=>{const inp=document.createElement("input");inp.type="file";inp.accept=".xlsx,.xls,.csv";inp.onchange=async()=>{const fl=inp.files[0];if(!fl)return;try{const X=await loadXLSX(),wb=X.read(await fl.arrayBuffer(),{cellDates:true});previewPlan(cfg.imp(wb))}catch(e){toast("Berkas tidak dapat dibaca: "+(e.message||e))}};inp.click()}}
 function previewPlan(plan){
   if(!plan||!plan.n){toast(plan&&plan.msg||"Tidak ada perubahan di berkas.");return}
@@ -1261,7 +1263,7 @@ function impPreview(plan){
   $("#mc").onclick=closeM;$("#my").onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;bt.textContent="Menyimpan...";
     try{for(const x of plan.kel){if(x.sama)continue;await saveDoc("keluarga",S.kel,x.id,x.o)}for(const x of plan.iu)await saveDoc("iuran",S.iuranD,x.id,x.d);closeM();render();toast("Impor selesai: "+(b+u)+" KK, "+plan.iu.length+" status iuran")}
     catch(x){$("#merr").textContent=x.message;bt.disabled=false;bt.textContent="Coba lagi"}}}
-async function pickImport(){
+async function pickImport(){if(DEMO)return premium("Impor data dari Excel atau Google Sheets");
   const inp=document.createElement("input");inp.type="file";inp.accept=".xlsx,.xls,.csv";
   inp.onchange=async()=>{const f=inp.files[0];if(!f)return;if(f.size>8e6){toast("File terlalu besar (maks 8 MB)");return}
     try{const X=await loadXLSX(),wb=X.read(await f.arrayBuffer(),{cellDates:true});const plan=planImport(wb);if(!plan.kel.length&&!plan.iu.length&&!plan.warn.length){toast("Sheet 'Warga' / 'Iuran' tidak ditemukan. Unduh template dulu.");return}impPreview(plan)}catch(e){toast(e.message||"File tidak dapat dibaca")}};inp.click()}

@@ -226,3 +226,11 @@ Situs kini bisa dipasang di layar utama Android dan iPhone (manifest, service wo
 - Perbaikan: panel "Pertemuan berikutnya" kini mengikuti pertemuan yang sudah dijadwalkan (bukan tuan rumah setelahnya). Pertemuan berstatus Batal atau Selesai tidak lagi tampil sebagai "berikutnya" di portal warga.
 - Pertemuan: tombol **Hapus** pada tiap pertemuan, **Hapus yang batal (n)**, daftar dibatasi 6 terbaru dengan tombol Tampilkan semua, dan jadwal ganda pada tanggal yang sama ditolak. Tanggal bawaan form mengikuti pertemuan terakhir yang sudah dijadwalkan.
 - Data warga: KK berstatus nonaktif (pindah / kontrak selesai) dapat **dihapus permanen**.
+
+## Tahap 46 (v46) – pembatasan Mode Demo
+Mode demo (`?demo=1`) kini dibatasi agar akses penuh memakai paket layanan:
+- Data baru maksimal **3 per jenis** (KK, surat, pertemuan, pengumuman, dll.); data contoh tetap bisa diubah.
+- **Diblokir** (muncul jendela "Fitur Premium"): unduh PDF/Excel/Word/CSV, impor Excel, unduh poster gambar, ubah identitas RT/RW, pejabat, logo dan nama aplikasi, penomoran surat, unggah tanda tangan.
+- Tema warna, jadwal, nominal iuran, dan pesan pengingat tetap bisa dicoba. Pratinjau surat diberi tanda air "CONTOH · DEMO".
+- Pembatasan hanya aktif di mode demo; situs RT yang sebenarnya tidak terpengaruh.
+- Ubah kontak pada jendela Premium lewat `RT_PREMIUM` di `src/demo.js` (kontak dan ajakan), dan batas data lewat `LIM_MAX`.

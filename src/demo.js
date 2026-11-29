@@ -101,13 +101,16 @@
   const notify=coll=>lis.filter(l=>l.coll===coll).forEach(l=>l.run());
   const merge=(a,b)=>{const o={...a};for(const k in b){o[k]=(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])&&a&&typeof a[k]==="object"&&!Array.isArray(a[k]))?merge(a[k],b[k]):b[k]}return o};
   const split=p=>{const a=p.split("/");return {coll:a[0],id:a.slice(1).join("/")}};
+  /* pembatasan mode demo: data baru maksimal LIM_MAX per jenis; unduhan dan beberapa pengaturan diblokir (lihat premium() di app.js) */
+  window.RT_PREMIUM=Object.assign({kontak:"Instagram @Rt_Milenials",ajakan:"Tertarik memasang di RT/RW Anda? Hubungi:"},window.RT_PREMIUM||{});
+  const LIM_MAX=3,LIM_EX=new Set(["pengaturan","rahasia","iuran","piutang","kas"]),limGet=()=>{try{return JSON.parse(sessionStorage.getItem("rt-demo-lim")||"{}")}catch(e){return {}}},limSet=o=>{try{sessionStorage.setItem("rt-demo-lim",JSON.stringify(o))}catch(e){}};
   const db={
     collection:coll=>({onSnapshot(ok){const run=()=>ok({metadata:{fromCache:false},docs:Object.entries(store[coll]||{}).map(([id,d])=>({id,data:()=>clone(d)}))});const l={coll,run};lis.push(l);run();return()=>{const i=lis.indexOf(l);if(i>=0)lis.splice(i,1)}}}),
     doc:path=>{const {coll,id}=split(path);
-      const put=async d=>{(store[coll]=store[coll]||{})[id]=clone(d);save();notify(coll)};
+      const put=async d=>{if(!(store[coll]||{})[id]&&!LIM_EX.has(coll)){const L=limGet(),n=L[coll]||0;if(n>=LIM_MAX)throw {code:"demo_limit",message:"Batas mode demo: maksimal "+LIM_MAX+" data baru untuk tiap jenis. Hapus data contoh atau pakai paket lengkap untuk tanpa batas."};L[coll]=n+1;limSet(L)}(store[coll]=store[coll]||{})[id]=clone(d);save();notify(coll)};
       return {onSnapshot(ok){const run=()=>{const d=(store[coll]||{})[id];ok({exists:!!d,data:()=>d?clone(d):{}})};const l={coll,run};lis.push(l);run();return()=>{const i=lis.indexOf(l);if(i>=0)lis.splice(i,1)}},
         set:put,update:async p=>put(merge((store[coll]||{})[id]||{},p)),delete:async()=>{if(store[coll])delete store[coll][id];save();notify(coll)}}}};
-  const downloads={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}};
+  const downloads={save:async({filename,data})=>{if(window.__premium){window.__premium("Mengunduh berkas (PDF, Excel, CSV)");throw {code:"declined"}}const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}};
 
 
   /* klien Supabase tiruan untuk Area Warga (hanya membaca / menulis store demo) */
