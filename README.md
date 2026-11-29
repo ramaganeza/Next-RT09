@@ -234,3 +234,10 @@ Mode demo (`?demo=1`) kini dibatasi agar akses penuh memakai paket layanan:
 - Tema warna, jadwal, nominal iuran, dan pesan pengingat tetap bisa dicoba. Pratinjau surat diberi tanda air "CONTOH · DEMO".
 - Pembatasan hanya aktif di mode demo; situs RT yang sebenarnya tidak terpengaruh.
 - Ubah kontak pada jendela Premium lewat `RT_PREMIUM` di `src/demo.js` (kontak dan ajakan), dan batas data lewat `LIM_MAX`.
+
+## Tahap 47 – Jaga Supabase tetap aktif
+File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supabase tiap ~3 hari (membaca URL & anon key dari `src/config.js`), agar proyek gratis tidak dijeda karena sepi aktivitas.
+- Setelah push, buka tab **Actions** di GitHub → "Jaga Supabase tetap aktif" → **Run workflow** untuk uji; hasilnya harus hijau (Status: 200).
+- Jika merah, kemungkinan proyek sudah dijeda: buka dashboard Supabase dan klik Restore.
+- GitHub bisa menonaktifkan jadwal otomatis bila repo tidak ada aktivitas ±60 hari; cek tab Actions sesekali dan klik Enable bila perlu.
+- Jaminan penuh: Supabase paket Pro (tidak pernah dijeda).

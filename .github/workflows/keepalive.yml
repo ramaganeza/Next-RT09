@@ -1,0 +1,24 @@
+name: Jaga Supabase tetap aktif
+# Mengirim 1 permintaan baca kecil ke Supabase tiap ~3 hari
+# supaya proyek gratis tidak "dijeda" karena sepi aktivitas.
+on:
+  schedule:
+    - cron: "0 3 */3 * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -o 'SUPABASE_URL *: *"[^"]*"' src/config.js | sed 's/.*: *"\(.*\)"/\1/')
+          KEY=$(grep -o 'SUPABASE_ANON_KEY *: *"[^"]*"' src/config.js | sed 's/.*: *"\(.*\)"/\1/')
+          if [ -z "$URL" ] || [ -z "$KEY" ] || echo "$URL$KEY" | grep -q GANTI; then
+            echo "config.js belum diisi (masih GANTI). Dilewati."; exit 0
+          fi
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/docs?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "Status: $CODE"
+          if [ "$CODE" != "200" ]; then echo "Ping gagal ($CODE). Cek apakah proyek Supabase sedang dijeda."; exit 1; fi

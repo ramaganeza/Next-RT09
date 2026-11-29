@@ -102,7 +102,7 @@
   const merge=(a,b)=>{const o={...a};for(const k in b){o[k]=(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])&&a&&typeof a[k]==="object"&&!Array.isArray(a[k]))?merge(a[k],b[k]):b[k]}return o};
   const split=p=>{const a=p.split("/");return {coll:a[0],id:a.slice(1).join("/")}};
   /* pembatasan mode demo: data baru maksimal LIM_MAX per jenis; unduhan dan beberapa pengaturan diblokir (lihat premium() di app.js) */
-  window.RT_PREMIUM=Object.assign({kontak:"TikTok @Rt_Milenials",ajakan:"Tertarik memasang di RT/RW Anda? Hubungi:"},window.RT_PREMIUM||{});
+  window.RT_PREMIUM=Object.assign({kontak:"Instagram @Rt_Milenials",ajakan:"Tertarik memasang di RT/RW Anda? Hubungi:"},window.RT_PREMIUM||{});
   const LIM_MAX=3,LIM_EX=new Set(["pengaturan","rahasia","iuran","piutang","kas"]),limGet=()=>{try{return JSON.parse(sessionStorage.getItem("rt-demo-lim")||"{}")}catch(e){return {}}},limSet=o=>{try{sessionStorage.setItem("rt-demo-lim",JSON.stringify(o))}catch(e){}};
   const db={
     collection:coll=>({onSnapshot(ok){const run=()=>ok({metadata:{fromCache:false},docs:Object.entries(store[coll]||{}).map(([id,d])=>({id,data:()=>clone(d)}))});const l={coll,run};lis.push(l);run();return()=>{const i=lis.indexOf(l);if(i>=0)lis.splice(i,1)}}}),
