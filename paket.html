@@ -1,0 +1,181 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paket SIRUTA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: kepala singkat, 4 kartu paket berdampingan, tabel perbandingan, cara pesan, FAQ */
+:root{--bg:#f6f8f7;--card:#ffffff;--fg:#14211c;--mute:#5b6b64;--line:#dbe4e0;--accent:#0f7a5a;--accent-fg:#ffffff;--soft:#e3f2ec;--gold:#b7791f;--gold-soft:#fbf1dc;
+--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--card:#17231f;--fg:#e8f1ed;--mute:#9db0a8;--line:#27382f;--accent:#3ec79a;--accent-fg:#06231a;--soft:#183a2e;--gold:#e7b552;--gold-soft:#33290f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1815;--card:#17231f;--fg:#e8f1ed;--mute:#9db0a8;--line:#27382f;--accent:#3ec79a;--accent-fg:#06231a;--soft:#183a2e;--gold:#e7b552;--gold-soft:#33290f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+header{display:flex;flex-direction:column;gap:12px;max-width:680px}
+header p{color:var(--mute);font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--accent);color:var(--accent-fg);border:1px solid var(--accent)}
+.btn.alt{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.plan.pop{border:2px solid var(--accent)}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--accent-fg);padding:2px 8px;border-radius:99px}
+.tag.spacer{visibility:hidden}
+.price{font-size:26px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.price small{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0}
+.for{color:var(--mute);font-size:14px}
+ul.ft{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+ul.ft li{padding-left:22px;position:relative}
+ul.ft li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.plan .btn{margin-top:auto;text-align:center}
+.note{background:var(--gold-soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}
+.note b{color:var(--gold)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;font-weight:500}
+thead th{font-weight:700;background:var(--soft)}
+tbody tr:last-child td{border-bottom:0}
+.y{color:var(--accent);font-weight:800}.n{color:var(--mute)}
+section{display:flex;flex-direction:column;gap:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:800;display:grid;place-items:center}
+.steps b{font-size:15px}.steps span{color:var(--mute);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--mute);font-size:14px}
+.faq{display:flex;flex-direction:column;gap:10px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.contact code{font-family:inherit;font-weight:800;font-size:18px;color:var(--accent)}
+footer{color:var(--mute);font-size:12px}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .12s}.btn:hover{transform:translateY(-1px)}}
+</style></head><body>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">SIRUTA · Sistem Informasi RT/RW</span>
+  <h1>Pilih paket pemasangan untuk RT atau RW Anda</h1>
+  <p>Data warga, iuran, surat pengantar, dan pengumuman dalam satu aplikasi yang dipasang dari browser di Android dan iPhone. Coba dulu demonya, lalu pilih paket yang sesuai.</p>
+  <div class="btns">
+    <a class="btn" href="https://bit.ly/SIRUTA-Demo" target="_blank" rel="noopener">Coba demo (data fiktif)</a>
+    <a class="btn alt" href="#pesan">Cara memesan</a>
+  </div>
+</header>
+
+<div class="note"><b>Harga indikatif.</b> Angka di bawah adalah perkiraan awal dan dikonfirmasi lewat pesan TikTok sesuai jumlah warga, kebutuhan impor data, dan jarak lokasi.</div>
+
+<section aria-labelledby="h-paket">
+  <h2 id="h-paket">Daftar paket</h2>
+  <div class="grid">
+    <article class="plan">
+      <span class="tag spacer">.</span>
+      <h3>Pasang</h3>
+      <div class="price">Rp500–750 rb<small>sekali bayar</small></div>
+      <p class="for">Untuk RT yang sudah siap mengisi data sendiri.</p>
+      <ul class="ft">
+        <li>Pemasangan di GitHub Pages dan Supabase milik RT</li>
+        <li>Logo, nama RT/RW, nama pejabat, dan tanda tangan</li>
+        <li>Panduan pemasangan dan buku panduan PDF</li>
+      </ul>
+      <a class="btn alt" href="#pesan">Pilih Pasang</a>
+    </article>
+    <article class="plan pop">
+      <span class="tag">Paling dipilih</span>
+      <h3>Standar</h3>
+      <div class="price">Rp1–1,5 jt<small>sekali bayar</small></div>
+      <p class="for">Untuk RT yang ingin langsung jalan dengan data lengkap.</p>
+      <ul class="ft">
+        <li>Semua isi paket Pasang</li>
+        <li>Impor data awal dari Excel (warga, KK, iuran)</li>
+        <li>Pelatihan pengurus 1 jam</li>
+        <li>Pengaturan akses warga lewat No. KK/NIK</li>
+      </ul>
+      <a class="btn" href="#pesan">Pilih Standar</a>
+    </article>
+    <article class="plan">
+      <span class="tag spacer">.</span>
+      <h3>Pendampingan</h3>
+      <div class="price">Rp1,5–2,5 jt<small>sekali bayar</small></div>
+      <p class="for">Untuk RT yang ingin dibimbing sampai warga terbiasa.</p>
+      <ul class="ft">
+        <li>Semua isi paket Standar</li>
+        <li>Dukungan lewat chat selama 1 bulan</li>
+        <li>Pendampingan sosialisasi ke warga</li>
+        <li>Perbaikan kecil atas permintaan pengurus</li>
+      </ul>
+      <a class="btn alt" href="#pesan">Pilih Pendampingan</a>
+    </article>
+    <article class="plan">
+      <span class="tag spacer">.</span>
+      <h3>RW / Perumahan</h3>
+      <div class="price">Rp2,5–6 jt<small>sekali bayar</small></div>
+      <p class="for">Untuk RW, cluster, atau pengelola dengan banyak RT.</p>
+      <ul class="ft">
+        <li>Satu pemasangan untuk beberapa RT</li>
+        <li>Impor data skala besar</li>
+        <li>Pelatihan pengurus semua RT</li>
+        <li>Pendampingan sesuai kesepakatan</li>
+      </ul>
+      <a class="btn alt" href="#pesan">Tanya penawaran</a>
+    </article>
+  </div>
+  <p class="for">Tambahan opsional: dukungan tahunan Rp250–400 rb per tahun (bantuan teknis, perbaikan, dan pembaruan versi).</p>
+</section>
+
+<section aria-labelledby="h-banding">
+  <h2 id="h-banding">Perbandingan isi paket</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Isi</th><th>Demo</th><th>Pasang</th><th>Standar</th><th>Pendampingan</th><th>RW</th></tr></thead>
+      <tbody>
+        <tr><td>Coba semua tampilan</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Simpan data warga sungguhan</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Unduh PDF dan Excel</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Logo, nama, pejabat, tanda tangan</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Impor data dari Excel</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Pelatihan pengurus</td><td class="n">–</td><td class="n">–</td><td class="y">1 jam</td><td class="y">1 jam</td><td class="y">Semua RT</td></tr>
+        <tr><td>Dukungan chat</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="y">1 bulan</td><td class="y">Sesuai kesepakatan</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="for">Mode demo membatasi input hingga 3 data baru dan menutup unduhan, impor, serta pengaturan pejabat, supaya data contoh tidak tercampur.</p>
+</section>
+
+<section id="pesan" aria-labelledby="h-pesan">
+  <h2 id="h-pesan">Cara memesan</h2>
+  <ol class="steps">
+    <li><b>Coba demo</b><span>Buka demo dan jalankan fitur iuran, surat, dan data warga.</span></li>
+    <li><b>Kirim pesan</b><span>Sebutkan nama RT/RW, jumlah KK, dan paket yang diminati.</span></li>
+    <li><b>Sepakati harga</b><span>Harga akhir dikonfirmasi sesuai kebutuhan Anda.</span></li>
+    <li><b>Pemasangan</b><span>Aplikasi dipasang di akun GitHub dan Supabase milik RT Anda, lalu diserahterimakan.</span></li>
+  </ol>
+  <div class="contact">
+    <div>
+      <p class="for">Hubungi lewat TikTok (kirim pesan)</p>
+      <code>@rt_milenials</code>
+    </div>
+    <div class="btns" style="margin:0"><a class="btn" href="https://www.tiktok.com/@rt_milenials" target="_blank" rel="noopener">Buka TikTok</a><a class="btn alt" href="https://bit.ly/SIRUTA-Demo" target="_blank" rel="noopener">Buka demo</a></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-faq">
+  <h2 id="h-faq">Pertanyaan umum</h2>
+  <div class="faq">
+    <details><summary>Data warga disimpan di mana?</summary><p>Di akun Supabase milik RT Anda sendiri. Anda memegang akun dan datanya, bukan kami.</p></details>
+    <details><summary>Apakah ada biaya bulanan?</summary><p>Tidak wajib. Paket gratis GitHub dan Supabase cukup untuk satu RT. Dukungan tahunan bersifat opsional.</p></details>
+    <details><summary>Apakah Supabase gratis bisa berhenti sendiri?</summary><p>Proyek gratis Supabase dijeda bila lama tidak ada aktivitas. SIRUTA menyertakan pengingat otomatis yang mengirim permintaan kecil secara berkala untuk mencegahnya. Paket Pro Supabase tidak pernah dijeda.</p></details>
+    <details><summary>Bisa dipakai di iPhone?</summary><p>Bisa. Buka lewat Safari lalu pilih Tambahkan ke Layar Utama. Android memakai Chrome.</p></details>
+    <details><summary>Bisa disesuaikan dengan RT/RW kami?</summary><p>Bisa. Nama RT/RW, kota, logo, pejabat, tanda tangan, dan format surat disesuaikan.</p></details>
+    <details><summary>Bagaimana dengan keamanan data (UU PDP)?</summary><p>Akses pengurus dan warga dipisah. Pengurus RT/RW pemasang bertanggung jawab atas persetujuan penyimpanan data warga.</p></details>
+  </div>
+</section>
+
+<footer>Harga indikatif, dapat berubah. Satu lisensi berlaku untuk satu RT/RW.</footer>
+</div>
+</body></html>

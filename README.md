@@ -241,3 +241,8 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Jika merah, kemungkinan proyek sudah dijeda: buka dashboard Supabase dan klik Restore.
 - GitHub bisa menonaktifkan jadwal otomatis bila repo tidak ada aktivitas ±60 hari; cek tab Actions sesekali dan klik Enable bila perlu.
 - Jaminan penuh: Supabase paket Pro (tidak pernah dijeda).
+
+## Tahap 48
+- Tombol **Album foto** kini selalu ada di menu pengurus. Bila tautan belum diisi, tombol membuka form pengisian tautan (sebelumnya tombol hilang sampai tautan diisi).
+- Halaman daftar paket: `paket.html` (alamat: `<alamat-aplikasi>/paket.html`). Bisa dipendekkan dengan bit.ly.
+- Kontak promosi: TikTok @rt_milenials.
