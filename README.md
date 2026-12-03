@@ -244,5 +244,10 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 
 ## Tahap 48
 - Tombol **Album foto** kini selalu ada di menu pengurus. Bila tautan belum diisi, tombol membuka form pengisian tautan (sebelumnya tombol hilang sampai tautan diisi).
-- Halaman daftar paket: `paket.html` (alamat: `<alamat-aplikasi>/paket.html`). Bisa dipendekkan dengan bit.ly.
+- Halaman daftar paket: `paket.html` (alamat: `<alamat-aplikasi>/paket.html`), link pendek https://bit.ly/Paket-SIRUTA.
 - Kontak promosi: TikTok @rt_milenials.
+
+## Tahap 49 — Sinkron status iuran dan tagihan warga
+- Portal warga: tagihan kini mengikuti status iuran per bulan. Bila status sudah tercatat dan tidak ada bulan Belum, tagihan lama dari snapshot piutang tidak lagi ditampilkan.
+- Pengurus: tombol "Sinkronkan tagihan" (Keuangan > Status iuran) menyesuaikan daftar piutang terbaru semua KK dengan status iuran. Otomatis juga dijalankan setelah impor Excel status iuran.
+- Tidak ada SQL baru.
