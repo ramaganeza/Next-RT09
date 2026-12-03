@@ -251,3 +251,10 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Portal warga: tagihan kini mengikuti status iuran per bulan. Bila status sudah tercatat dan tidak ada bulan Belum, tagihan lama dari snapshot piutang tidak lagi ditampilkan.
 - Pengurus: tombol "Sinkronkan tagihan" (Keuangan > Status iuran) menyesuaikan daftar piutang terbaru semua KK dengan status iuran. Otomatis juga dijalankan setelah impor Excel status iuran.
 - Tidak ada SQL baru.
+
+## Tahap 50 — Galeri album lebih rapi
+- Galeri berupa kotak-kotak foto (tanpa nama file), foto bisa dibuka besar dan digeser.
+- Kartu album menampilkan 4 foto pratinjau sebelum diklik.
+- Syarat: kunci API Google Drive (gratis) di Pengaturan > Album foto > "Kunci API Google Drive". Tanpa kunci, tampilan lama (bawaan Drive) tetap dipakai.
+- Cara membuat kunci: console.cloud.google.com > buat project > Library > aktifkan "Google Drive API" > Credentials > Create credentials > API key > batasi: "Websites" (alamat GitHub Pages RT) dan "Restrict key" hanya Google Drive API. Folder foto harus "Siapa saja yang memiliki link".
+- Tidak ada SQL baru.
