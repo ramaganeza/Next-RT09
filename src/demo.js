@@ -82,7 +82,7 @@
     S.rahasia={album:{url:"https://drive.google.com/drive/folders/contoh-album-rt05"}};
     /* pengaturan */
     S.pengaturan={rt:{namaRT:"RT 05",rw:"RW 03",kelurahan:"Contoh Makmur",kecamatan:"Contoh",kota:"Kota Demo",kodepos:"00000",ketua:"Budi Santoso",sekretaris:"Siti Aminah",bendahara:"Agus Pratama",ketuaRW:"H. Darmawan",ketuaRWFoto:im("rw"),ketuaRWKet:"Pimpinan wilayah RW 03",waBendahara:"+62 812-0000-0000",namaBendahara:"Agus Pratama",qris:im("qris"),
-      kodeSurat:"SP.RT.05",kodeRW:"03",nomorSuratBerikut:2,jadwal:{hari:"Sabtu",pekan:2,jam:"19.30"},iuran:"Kas RT = 10000\nSampah = 10000\nInfaq Masjid = 5000\nKonsumsi = 5000",iuranIbuK:"Iuran Ibu-Ibu = 50000",iuranIbu:50000,
+      kodeSurat:"SP.RT.05",kodeRW:"03",nomorSuratBerikut:2,jadwal:{hari:"Sabtu",pekan:2,jam:"19.30"},sampah:{hari:[1,4],jam:"06.00 - 08.00",ket:"Letakkan sampah di depan rumah sebelum pukul 06.00."},iuran:"Kas RT = 10000\nSampah = 10000\nInfaq Masjid = 5000\nKonsumsi = 5000",iuranIbuK:"Iuran Ibu-Ibu = 50000",iuranIbu:50000,
       rekening:[{bank:"Bank Contoh A",no:"0000 0000 00",an:"Agus Pratama"},{bank:"Bank Contoh B",no:"1111 2222 33",an:"Agus Pratama"}],catatanBayar:"Contoh catatan pembayaran. Data demo, bukan rekening sungguhan.",
       visi:"Terwujudnya lingkungan yang rukun, aman, bersih, dan peduli.",misi:["Mempererat kerukunan warga.","Melayani administrasi warga dengan cepat dan tertib.","Mengelola kas secara transparan.","Menjaga keamanan dan kebersihan lingkungan."],
       sop:{teks:"1. Warga wajib melapor tamu menginap lebih dari 24 jam.\n2. Iuran dibayar paling lambat tanggal 10 tiap bulan.\n3. Menjaga kebersihan dan ketertiban lingkungan.",versi:"Contoh",tanggal:iso(Y,M,1),draf:false},

@@ -258,3 +258,8 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Syarat: kunci API Google Drive (gratis) di Pengaturan > Album foto > "Kunci API Google Drive". Tanpa kunci, tampilan lama (bawaan Drive) tetap dipakai.
 - Cara membuat kunci: console.cloud.google.com > buat project > Library > aktifkan "Google Drive API" > Credentials > Create credentials > API key > batasi: "Websites" (alamat GitHub Pages RT) dan "Restrict key" hanya Google Drive API. Folder foto harus "Siapa saja yang memiliki link".
 - Tidak ada SQL baru.
+
+## Tahap 51 — Album di beranda warga + jadwal pengambilan sampah
+- Kartu Album foto kini juga tampil di Beranda Area Warga (sebelumnya hanya di Info RT).
+- Jadwal pengambilan sampah (hari, jam, keterangan) tampil di halaman utama, Beranda warga, dan Info RT. Diatur di Pengaturan > Umum > Jadwal pengambilan sampah. Tanpa centang hari = tidak tampil. Penanda "Hari ini/Besok/nama hari" dihitung otomatis.
+- Tidak ada SQL baru.
