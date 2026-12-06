@@ -269,3 +269,7 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Halaman Surat (pengurus): tombol "+ Input manual" (di atas dan di tab Riwayat) untuk mencatat surat keluar secara manual ke riwayat (disimpan di arsip/manual, tanpa SQL baru).
 - Pilihan jenis surat di "Ajukan surat" warga kini sama dengan "Surat baru" pengurus (21 jenis).
 - Beranda warga: poster pengumuman jadi gambar kecil (klik untuk memperbesar), maksimal 3 pengumuman, plus tombol Lihat semua pengumuman / usaha / fasilitas / produk yang membawa ke bagian terkait di halaman utama.
+
+## Tahap 53 — Tombol beranda warga lebih jelas + pengaturan Ketua RW
+- Beranda warga: empat tombol "Lihat semua..." diganti. Link kecil "Lihat semua ›" di kartu Pengumuman, dan kartu "Jelajahi RT" berisi tiga ikon: Usaha warga, Produk RT, Sewa fasilitas.
+- Konten > Struktur: baris Ketua RW (nama, WhatsApp, foto) kini ada di tabel dengan tombol Ubah. Nomor WA pengurus tampil di bawah nama.
