@@ -263,3 +263,9 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Kartu Album foto kini juga tampil di Beranda Area Warga (sebelumnya hanya di Info RT).
 - Jadwal pengambilan sampah (hari, jam, keterangan) tampil di halaman utama, Beranda warga, dan Info RT. Diatur di Pengaturan > Umum > Jadwal pengambilan sampah. Tanpa centang hari = tidak tampil. Penanda "Hari ini/Besok/nama hari" dihitung otomatis.
 - Tidak ada SQL baru.
+
+## Tahap 52 — WA pengurus, input manual surat, perapian beranda warga
+- Info RT (Area Warga): ikon WhatsApp kecil di samping tiap pengurus dan Ketua RW. Nomor diisi pengurus: Konten > Struktur > Ubah jabatan > "Nomor WhatsApp"; untuk Ketua RW di Pengaturan > Profil RT > Identitas (kolom "WhatsApp Ketua RW"). Tanpa nomor = ikon tidak tampil.
+- Halaman Surat (pengurus): tombol "+ Input manual" (di atas dan di tab Riwayat) untuk mencatat surat keluar secara manual ke riwayat (disimpan di arsip/manual, tanpa SQL baru).
+- Pilihan jenis surat di "Ajukan surat" warga kini sama dengan "Surat baru" pengurus (21 jenis).
+- Beranda warga: poster pengumuman jadi gambar kecil (klik untuk memperbesar), maksimal 3 pengumuman, plus tombol Lihat semua pengumuman / usaha / fasilitas / produk yang membawa ke bagian terkait di halaman utama.
