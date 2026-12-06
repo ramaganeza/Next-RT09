@@ -276,3 +276,10 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 
 ## Tahap 54 — Perbaikan ikon WhatsApp di Info RT
 - Ikon WA sebelumnya hanya tampil bulat hijau polos. Diganti dengan ikon logo WhatsApp yang pasti tampil.
+
+## Tahap 55 — Wi-Fi warga, footer hak cipta, galeri rapi
+- **WAJIB jalankan `supabase/tahap55_wifi_warga.sql`** di Supabase > SQL Editor (fungsi wifi_warga). Tanpa ini kartu Wi-Fi tidak tampil di Area Warga.
+- Pengaturan > Tampilan > Wi-Fi warga: isi nama jaringan + password. Tersimpan di rahasia/wifi (tidak lewat pengaturan publik), hanya terbaca warga yang login. Berlaku 7 hari sejak disimpan; lewat itu warga melihat "belum diperbarui". Ganti password di router tiap minggu lalu salin ke sini.
+- Kartu Wi-Fi tampil di Beranda dan Info RT Area Warga, dengan tombol Salin.
+- Footer di halaman utama dan Area Warga: nama RT dari Pengaturan, tahun otomatis, catatan privasi, "SIRUTA oleh @rt_milenials".
+- Galeri "Momen kebersamaan": kotak seragam, tidak ada ruang kosong.

@@ -502,3 +502,10 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}.toast{bottom:
 .lnk{border:0;background:none;color:var(--accent);font-weight:600;font-size:.86rem;cursor:pointer;padding:6px 0 6px 10px;white-space:nowrap}
 .xpl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.xpl button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff);cursor:pointer;color:inherit;font:inherit}.xpl button span{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}.xpl button b{font-size:.84rem}.xpl button small{font-size:.7rem;color:var(--muted);line-height:1.25}
 .waic svg{width:18px;height:18px;fill:#fff;stroke:none;display:block}
+.wf-r{display:flex;align-items:center;gap:10px;margin-top:10px}.wf-r>span{flex:0 0 96px}.wf-r b{overflow-wrap:anywhere}.wf-p{font-family:ui-monospace,Menlo,monospace;font-size:1.05rem;letter-spacing:.04em;flex:1}
+/* Galeri: kotak seragam tanpa ruang kosong */
+.galg{grid-template-columns:repeat(2,1fr);grid-auto-flow:row dense}
+.galg img,.galg img:nth-child(1){grid-row:auto;height:auto;min-height:0;aspect-ratio:1/1;object-fit:cover;width:100%;cursor:pointer}
+.galg img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}
+@media(min-width:760px){.galg{grid-template-columns:repeat(4,1fr)}.galg img:last-child:nth-child(odd){grid-column:auto;aspect-ratio:1/1}}
+.sfoot{margin:30px 0 90px;padding-top:14px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.78rem;line-height:1.55}.sfoot p{margin:2px 0}.sfoot b{color:var(--ink,inherit)}.sfoot a{color:var(--accent);font-weight:600;text-decoration:none}
