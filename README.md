@@ -273,3 +273,6 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 ## Tahap 53 — Tombol beranda warga lebih jelas + pengaturan Ketua RW
 - Beranda warga: empat tombol "Lihat semua..." diganti. Link kecil "Lihat semua ›" di kartu Pengumuman, dan kartu "Jelajahi RT" berisi tiga ikon: Usaha warga, Produk RT, Sewa fasilitas.
 - Konten > Struktur: baris Ketua RW (nama, WhatsApp, foto) kini ada di tabel dengan tombol Ubah. Nomor WA pengurus tampil di bawah nama.
+
+## Tahap 54 — Perbaikan ikon WhatsApp di Info RT
+- Ikon WA sebelumnya hanya tampil bulat hijau polos. Diganti dengan ikon logo WhatsApp yang pasti tampil.
