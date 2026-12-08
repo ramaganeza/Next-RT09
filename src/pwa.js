@@ -21,5 +21,8 @@
 })();
 
 /* Cek versi: bila berkas di server lebih baru, bersihkan cache lalu muat ulang sekali. */
-(function(){var V=56;try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v<=V)return;try{if(sessionStorage.getItem("rt-reload")===String(j.v))return;sessionStorage.setItem("rt-reload",String(j.v))}catch(e){}
+(function(){var V=57;try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v<=V)return;try{if(sessionStorage.getItem("rt-reload")===String(j.v))return;sessionStorage.setItem("rt-reload",String(j.v))}catch(e){}
  var rs=navigator.serviceWorker&&navigator.serviceWorker.getRegistrations?navigator.serviceWorker.getRegistrations():Promise.resolve([]);rs.then(function(l){return Promise.all(l.map(function(x){return x.update()}))}).then(function(){return window.caches?caches.keys():[]}).then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}).then(function(){location.reload()})}).catch(function(){})}catch(e){}})();
+
+/* Putar layar: setel ulang zoom/ukuran teks agar kembali normal saat HP dikembalikan ke potret */
+(function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var c=m.getAttribute("content");function fix(){m.setAttribute("content",c+",maximum-scale=1");setTimeout(function(){m.setAttribute("content",c)},350)}addEventListener("orientationchange",function(){setTimeout(fix,200)})})();

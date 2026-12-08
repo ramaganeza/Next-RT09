@@ -509,3 +509,9 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}.toast{bottom:
 .galg img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}
 @media(min-width:760px){.galg{grid-template-columns:repeat(4,1fr)}.galg img:last-child:nth-child(odd){grid-column:auto;aspect-ratio:1/1}}
 .sfoot{margin:30px 0 90px;padding-top:14px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.78rem;line-height:1.55}.sfoot p{margin:2px 0}.sfoot b{color:var(--ink,inherit)}.sfoot a{color:var(--accent);font-weight:600;text-decoration:none}
+/* v57: ukuran teks tidak ikut membesar saat HP diputar, footer hanya hak cipta, jadwal ronda */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.sfoot{font-size:.74rem}.sfoot p{margin:0}
+.rnd .rnd-me{margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:.86rem}
+.rnd-l{display:grid;gap:6px;margin-top:8px}.rnd-r{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:.86rem;padding:6px 0;border-bottom:1px solid var(--line)}.rnd-r:last-child{border-bottom:0}.rnd-r b{font-weight:700}.rnd-r span{color:var(--muted);overflow-wrap:anywhere}.rnd-r.now b{color:var(--accent)}.rnd-r.now span{color:var(--ink)}
+.evw{display:grid;gap:12px}.evt{width:100%;border-collapse:collapse;font-size:.85rem}.evt th,.evt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.evt td.n,.evt th.n{text-align:right;font-variant-numeric:tabular-nums}.evt tfoot td{font-weight:700}

@@ -288,3 +288,9 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Sosial & qurban > Infaq & wakaf: bila kosong, tombol "Muat daftar peserta tanah wakaf" memuat 7 peserta dari berkas Januari 2024 (5 ikut, 2 sudah dipakai) dan menautkannya ke KK berdasarkan alamat. Tanpa SQL.
 - Keuangan > Status iuran > "Form catat fisik": PDF landscape A4 berisi KK aktif terbaru x 12 bulan (Jan-Des) untuk ditulis tangan; pilih tahun (bawaan 2027) dan Bapak-Bapak / Ibu-Ibu / keduanya.
 - Data warga: kolom Desil (D1-D10), filter Desil 1-4 / 5-10 / belum terdata, ringkasan jumlah, dan isian Desil di Tambah/Ubah KK. Hanya terlihat oleh pengurus. Ikut tampil di berkas daftar warga.
+
+## Tahap 57
+- Kartu "Pertemuan warga berikutnya" di Beranda Area Warga dipindah ke bawah status iuran.
+- Perbaikan ukuran teks saat HP diputar (text-size-adjust + reset viewport); footer hanya hak cipta.
+- Jadwal ronda: Pengaturan > Umum (isi per hari atau "Bagi otomatis dari KK aktif"); tampil di Beranda & Info RT warga dengan penanda giliran keluarga.
+- Tab baru "LPJ & evaluasi" (pengurus): rekap kas, kegiatan, pertemuan, surat, isian evaluasi, unduh PDF. Evaluasi disimpan di arsip/eval-TAHUN.
