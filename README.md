@@ -283,3 +283,8 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Kartu Wi-Fi tampil di Beranda dan Info RT Area Warga, dengan tombol Salin.
 - Footer di halaman utama dan Area Warga: nama RT dari Pengaturan, tahun otomatis, catatan privasi, "SIRUTA oleh @rt_milenials".
 - Galeri "Momen kebersamaan": kotak seragam, tidak ada ruang kosong.
+
+## Tahap 56 — Peserta tanah wakaf, form catat iuran fisik, status desil
+- Sosial & qurban > Infaq & wakaf: bila kosong, tombol "Muat daftar peserta tanah wakaf" memuat 7 peserta dari berkas Januari 2024 (5 ikut, 2 sudah dipakai) dan menautkannya ke KK berdasarkan alamat. Tanpa SQL.
+- Keuangan > Status iuran > "Form catat fisik": PDF landscape A4 berisi KK aktif terbaru x 12 bulan (Jan-Des) untuk ditulis tangan; pilih tahun (bawaan 2027) dan Bapak-Bapak / Ibu-Ibu / keduanya.
+- Data warga: kolom Desil (D1-D10), filter Desil 1-4 / 5-10 / belum terdata, ringkasan jumlah, dan isian Desil di Tambah/Ubah KK. Hanya terlihat oleh pengurus. Ikut tampil di berkas daftar warga.
