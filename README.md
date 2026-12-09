@@ -321,3 +321,8 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Nama di Infaq & wakaf mengikuti nama pada KK bila cocok.
 - Nama petugas ronda tidak terlihat di mode gelap (warna chip) diperbaiki.
 - TODO: setelah semua data keuangan terinput, sembunyikan tab Tunggakan/Piutang bila tidak diperlukan.
+
+## Tahap 62
+- Pengingat pembayaran memakai data Tunggakan otomatis; label "Kas bapak-bapak".
+- Perbaikan tombol Ubah pada pengumuman (fungsi ganda evForm terpisah menjadi evalForm).
+- Halaman Pengaturan: tata letak kolom rapat tanpa ruang kosong.

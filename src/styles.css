@@ -536,3 +536,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(min-width:1000px){.grid.g2.auto3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .empty{padding:18px}
 @media(min-width:1000px){.galg img,.galg img:nth-child(1){aspect-ratio:16/10}}
+/* v62: pengaturan tanpa ruang kosong (kolom rapat) */
+@media(min-width:860px){.st{display:block;columns:2;column-gap:12px}.st>*{break-inside:avoid;margin:0 0 12px;display:block}.st>[style*="grid-column"]{column-span:all}}
