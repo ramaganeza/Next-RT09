@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paket SIRUTA</title>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paket SIRUTA - Aplikasi RT/RW</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: kepala singkat, 4 kartu paket berdampingan, tabel perbandingan, cara pesan, FAQ */
@@ -55,23 +55,81 @@ details p{margin-top:8px;color:var(--mute);font-size:14px}
 .contact code{font-family:inherit;font-weight:800;font-size:18px;color:var(--accent)}
 footer{color:var(--mute);font-size:12px}
 @media (prefers-reduced-motion:no-preference){.btn{transition:transform .12s}.btn:hover{transform:translateY(-1px)}}
+
+/* v60: gaya halaman penjualan */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{color:var(--mute);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.chips span{background:var(--soft);color:var(--accent);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.phones{display:flex;justify-content:center;align-items:flex-end;gap:0;min-height:420px;position:relative}
+.ph{width:min(190px,32vw);border-radius:26px;border:7px solid #15201c;background:#15201c;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.ph img{display:block;width:100%;height:auto}
+.ph.m{position:relative;z-index:2;transform:translateY(-16px) scale(1.08)}.ph.l{transform:rotate(-5deg) translateX(18px)}.ph.r{transform:rotate(5deg) translateX(-18px)}
+.used{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.used b{display:block}.used span{color:var(--mute);font-size:14px}.used i{font-style:normal;font-size:26px}
+.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.pain div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 44px;position:relative;font-size:14px}
+.pain div::before{content:"✕";position:absolute;left:14px;top:12px;color:#c0392b;font-weight:800}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}.f i{font-style:normal;font-size:24px}.f b{font-size:15px}.f span{color:var(--mute);font-size:14px}
+.f.big{grid-column:1/-1;background:var(--soft);border-color:var(--accent)}
+.ba{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.ba>div{padding:16px}.ba .bf{background:var(--gold-soft)}.ba h3{font-size:15px;margin-bottom:8px}.ba ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:5px}
+.cta{background:linear-gradient(135deg,var(--accent),#0a5a43);color:#fff;border-radius:16px;padding:26px 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta h2{color:#fff}.cta p{opacity:.9}.cta .btn{background:#fff;color:#0a5a43;border-color:#fff}.cta .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.wa{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9;background:#1fa855;color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.wa:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.phones{min-height:0;padding-block:8px 20px}.ph.m{transform:none}.ph.l,.ph.r{transform:none}.ba{grid-template-columns:1fr}}
 </style></head><body>
 
 <div class="wrap">
-<header>
+<div class="hero">
+ <header style="max-width:none">
   <span class="eyebrow">SIRUTA · Sistem Informasi RT/RW</span>
-  <h1>Pilih paket pemasangan untuk RT atau RW Anda</h1>
-  <p>Data warga, iuran, surat pengantar, dan pengumuman dalam satu aplikasi yang dipasang dari browser di Android dan iPhone. Coba dulu demonya, lalu pilih paket yang sesuai.</p>
-  <div class="btns">
-    <a class="btn" href="https://bit.ly/SIRUTA-Demo" target="_blank" rel="noopener">Coba demo (data fiktif)</a>
-    <a class="btn alt" href="#pesan">Cara memesan</a>
-  </div>
-</header>
+  <h1>RT/RW digital, <em>tanpa paham IT</em></h1>
+  <p class="lead">Data warga, iuran, surat pengantar, laporan kas, sampai pengumuman dalam satu aplikasi di HP. Warga bisa cek tagihan sendiri, pengurus tidak perlu lagi mencatat berulang.</p>
+  <div class="chips"><span>Tanpa instal dari toko aplikasi</span><span>Data milik RT sendiri</span><span>Android &amp; iPhone</span></div>
+  <div class="btns"><a class="btn" href="https://wa.me/6285715353415?text=Halo%2C%20saya%20ingin%20pasang%20SIRUTA%20untuk%20RT%2FRW%20kami." target="_blank" rel="noopener">Pesan lewat WhatsApp</a><a class="btn alt" href="https://bit.ly/SIRUTA-Demo" target="_blank" rel="noopener">Coba demo (data fiktif)</a></div>
+ </header>
+ <div class="phones" aria-hidden="true"><div class="ph l"><img src="paket-img/a.jpg" alt="" loading="lazy"></div><div class="ph m"><img src="paket-img/c.jpg" alt="" loading="lazy"></div><div class="ph r"><img src="paket-img/b.jpg" alt="" loading="lazy"></div></div>
+</div>
+<div class="used"><i>🏘️</i><div><b>Dipakai di RT 09 / RW 01, Sudimara Pinang</b><span>Dibuat dan dijalankan langsung oleh pengurus RT untuk kebutuhan warga sehari-hari. Tampilan di atas memakai data contoh.</span></div></div>
 
-<div class="note"><b>Harga indikatif.</b> Angka di bawah adalah perkiraan awal dan dikonfirmasi lewat pesan TikTok sesuai jumlah warga, kebutuhan impor data, dan jarak lokasi.</div>
+<section aria-labelledby="h-masalah">
+ <h2 id="h-masalah">Mengurus RT masih serba manual?</h2>
+ <div class="pain">
+  <div>Iuran dicatat di buku, sering tidak cocok dengan setoran.</div>
+  <div>Warga bertanya "sudah bayar atau belum?" lewat chat pribadi.</div>
+  <div>Data KK tercecer di grup WhatsApp dan berkas lama.</div>
+  <div>Surat pengantar diketik ulang setiap ada warga yang butuh.</div>
+  <div>Laporan kas dan LPJ tahunan disusun dari nol.</div>
+  <div>Catatan hilang saat kepengurusan berganti.</div>
+ </div>
+</section>
+
+<section aria-labelledby="h-fitur">
+ <h2 id="h-fitur">Semua urusan RT, satu tempat</h2>
+ <div class="fg">
+  <div class="f big"><i>📄</i><b>Surat pengantar otomatis, laporan kas, dan LPJ</b><span>Nomor surat berurutan, tanda tangan dan kop terpasang, bisa diunduh PDF. Laporan kas bulanan tersusun jadi LPJ dan evaluasi tahunan yang siap cetak.</span></div>
+  <div class="f"><i>👥</i><b>Data warga &amp; KK</b><span>Data keluarga, anggota, pencarian, dan unduhan Excel.</span></div>
+  <div class="f"><i>💳</i><b>Iuran &amp; tagihan</b><span>Status lunas tiap bulan, form catat fisik, dan pengingat.</span></div>
+  <div class="f"><i>📱</i><b>Area warga</b><span>Warga masuk dengan No. KK/NIK untuk lihat tagihan dan ajukan surat.</span></div>
+  <div class="f"><i>🗓️</i><b>Pertemuan &amp; giliran tuan rumah</b><span>Jadwal, daftar hadir, dan urutan tuan rumah.</span></div>
+  <div class="f"><i>🛡️</i><b>Jadwal ronda &amp; sampah</b><span>Petugas hari ini tampil di beranda, jadwal lengkap di pop-up.</span></div>
+  <div class="f"><i>📢</i><b>Pengumuman &amp; galeri</b><span>Poster, berita kegiatan, dan album foto warga.</span></div>
+  <div class="f"><i>🤝</i><b>Sosial &amp; qurban</b><span>Data santunan, infaq, wakaf, dan penerima qurban.</span></div>
+  <div class="f"><i>🏷️</i><b>Inventaris &amp; sewa fasilitas</b><span>Catat barang RT, sebagian bisa disewakan ke warga.</span></div>
+ </div>
+</section>
+
+<section aria-labelledby="h-ba">
+ <h2 id="h-ba">Sebelum dan sesudah</h2>
+ <div class="ba"><div class="bf"><h3>Cara manual</h3><ul><li>Rekap iuran di buku tulis</li><li>Warga tanya tagihan lewat chat</li><li>Surat diketik ulang</li><li>LPJ dihitung manual</li></ul></div><div><h3>Dengan SIRUTA</h3><ul><li>Status iuran tercatat per bulan</li><li>Warga cek sendiri di HP</li><li>Surat jadi dalam hitungan detik</li><li>LPJ tersusun dari data kas</li></ul></div></div>
+</section>
 
 <section aria-labelledby="h-paket">
-  <h2 id="h-paket">Daftar paket</h2>
+  <h2 id="h-paket">Pilih paket</h2>
+  <p class="for"><b>Harga indikatif.</b> Harga akhir dikonfirmasi sesuai jumlah warga, kebutuhan impor data, dan jarak lokasi.</p>
   <div class="grid">
     <article class="plan">
       <span class="tag spacer">.</span>
@@ -83,7 +141,7 @@ footer{color:var(--mute);font-size:12px}
         <li>Logo, nama RT/RW, nama pejabat, dan tanda tangan</li>
         <li>Panduan pemasangan dan buku panduan PDF</li>
       </ul>
-      <a class="btn alt" href="#pesan">Pilih Pasang</a>
+      <a class="btn alt" href="https://wa.me/6285715353415?text=Halo%2C%20saya%20tertarik%20paket%20Pasang%20SIRUTA." target="_blank" rel="noopener">Pilih Pasang</a>
     </article>
     <article class="plan pop">
       <span class="tag">Paling dipilih</span>
@@ -96,7 +154,7 @@ footer{color:var(--mute);font-size:12px}
         <li>Pelatihan pengurus 1 jam</li>
         <li>Pengaturan akses warga lewat No. KK/NIK</li>
       </ul>
-      <a class="btn" href="#pesan">Pilih Standar</a>
+      <a class="btn" href="https://wa.me/6285715353415?text=Halo%2C%20saya%20tertarik%20paket%20Standar%20SIRUTA." target="_blank" rel="noopener">Pilih Standar</a>
     </article>
     <article class="plan">
       <span class="tag spacer">.</span>
@@ -109,7 +167,7 @@ footer{color:var(--mute);font-size:12px}
         <li>Pendampingan sosialisasi ke warga</li>
         <li>Perbaikan kecil atas permintaan pengurus</li>
       </ul>
-      <a class="btn alt" href="#pesan">Pilih Pendampingan</a>
+      <a class="btn alt" href="https://wa.me/6285715353415?text=Halo%2C%20saya%20tertarik%20paket%20Pendampingan%20SIRUTA." target="_blank" rel="noopener">Pilih Pendampingan</a>
     </article>
     <article class="plan">
       <span class="tag spacer">.</span>
@@ -122,7 +180,7 @@ footer{color:var(--mute);font-size:12px}
         <li>Pelatihan pengurus semua RT</li>
         <li>Pendampingan sesuai kesepakatan</li>
       </ul>
-      <a class="btn alt" href="#pesan">Tanya penawaran</a>
+      <a class="btn alt" href="https://wa.me/6285715353415?text=Halo%2C%20saya%20ingin%20tanya%20penawaran%20SIRUTA%20untuk%20RW%2FPerumahan." target="_blank" rel="noopener">Tanya penawaran</a>
     </article>
   </div>
   <p class="for">Tambahan opsional: dukungan tahunan Rp250–400 rb per tahun (bantuan teknis, perbaikan, dan pembaruan versi).</p>
@@ -151,18 +209,19 @@ footer{color:var(--mute);font-size:12px}
   <h2 id="h-pesan">Cara memesan</h2>
   <ol class="steps">
     <li><b>Coba demo</b><span>Buka demo dan jalankan fitur iuran, surat, dan data warga.</span></li>
-    <li><b>Kirim pesan</b><span>Sebutkan nama RT/RW, jumlah KK, dan paket yang diminati.</span></li>
+    <li><b>Kirim pesan WhatsApp</b><span>Sebutkan nama RT/RW, jumlah KK, dan paket yang diminati.</span></li>
     <li><b>Sepakati harga</b><span>Harga akhir dikonfirmasi sesuai kebutuhan Anda.</span></li>
     <li><b>Pemasangan</b><span>Aplikasi dipasang di akun GitHub dan Supabase milik RT Anda, lalu diserahterimakan.</span></li>
   </ol>
   <div class="contact">
     <div>
-      <p class="for">Hubungi lewat TikTok (kirim pesan)</p>
-      <code>@rt_milenials</code>
+      <p class="for">Hubungi lewat WhatsApp</p>
+      <code>0857-1535-3415</code>
+      <p class="for" style="margin-top:6px">atau TikTok @rt_milenials</p>
     </div>
-    <div class="btns" style="margin:0"><a class="btn" href="https://www.tiktok.com/@rt_milenials" target="_blank" rel="noopener">Buka TikTok</a><a class="btn alt" href="https://bit.ly/SIRUTA-Demo" target="_blank" rel="noopener">Buka demo</a></div>
+    <div class="btns" style="margin:0"><a class="btn" href="https://wa.me/6285715353415?text=Halo%2C%20saya%20ingin%20pasang%20SIRUTA%20untuk%20RT%2FRW%20kami." target="_blank" rel="noopener">Chat WhatsApp</a><a class="btn alt" href="https://www.tiktok.com/@rt_milenials" target="_blank" rel="noopener">Buka TikTok</a><a class="btn alt" href="https://bit.ly/SIRUTA-Demo" target="_blank" rel="noopener">Buka demo</a></div>
   </div>
-</section>
+  </section>
 
 <section aria-labelledby="h-faq">
   <h2 id="h-faq">Pertanyaan umum</h2>
@@ -176,6 +235,8 @@ footer{color:var(--mute);font-size:12px}
   </div>
 </section>
 
+<div class="cta"><div><h2>Bismillah, mulai rapikan RT Anda</h2><p>Coba demonya dulu, lalu tanyakan paket yang cocok.</p></div><div class="btns" style="margin:0"><a class="btn" href="https://wa.me/6285715353415?text=Halo%2C%20saya%20ingin%20pasang%20SIRUTA%20untuk%20RT%2FRW%20kami." target="_blank" rel="noopener">Pesan sekarang</a><a class="btn alt" href="https://bit.ly/SIRUTA-Demo" target="_blank" rel="noopener">Coba demo</a></div></div>
 <footer>Link halaman ini: bit.ly/Paket-SIRUTA. Harga indikatif, dapat berubah. Satu lisensi berlaku untuk satu RT/RW.</footer>
 </div>
+<a class="wa" href="https://wa.me/6285715353415?text=Halo%2C%20saya%20ingin%20pasang%20SIRUTA." target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬 Chat WhatsApp</a>
 </body></html>

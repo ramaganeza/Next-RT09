@@ -304,3 +304,6 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Giliran tuan rumah: KK yang serumah (alamat sama) kini bisa ditambahkan sebagai giliran sendiri.
 - Bagi otomatis ronda memakai kepala keluarga laki-laki dari KK aktif (peserta pertemuan bulanan).
 - LPJ & evaluasi: tombol Unduh PDF / Isi evaluasi sebelumnya tersembunyi di HP; kini tampil.
+
+## Halaman paket
+Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp 085715353415). Gambar di paket-img/.
