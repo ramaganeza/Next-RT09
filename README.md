@@ -299,3 +299,8 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Jadwal ronda berbentuk kartu: hari ini disorot, nama petugas berupa chip. Beranda warga & halaman depan hanya menampilkan petugas hari ini (+ giliran keluarga sendiri); jadwal lengkap di pop-up.
 - "Bagi otomatis" hanya laki-laki usia 17-59 dari KK aktif, dibagi merata ke 7 hari.
 - Inventaris: centang "Dapat disewakan" + tarif/satuan/aturan; barang otomatis tampil di Fasilitas & sewa (disimpan sebagai fasilitas "inv-ID", ikut terhapus bila barang dihapus).
+
+## Tahap 59
+- Giliran tuan rumah: KK yang serumah (alamat sama) kini bisa ditambahkan sebagai giliran sendiri.
+- Bagi otomatis ronda memakai kepala keluarga laki-laki dari KK aktif (peserta pertemuan bulanan).
+- LPJ & evaluasi: tombol Unduh PDF / Isi evaluasi sebelumnya tersembunyi di HP; kini tampil.
