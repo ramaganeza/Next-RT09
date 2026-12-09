@@ -307,3 +307,9 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 
 ## Halaman paket
 Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp 085715353415). Gambar di paket-img/.
+
+## Tahap 60
+- Riwayat surat keluar: tombol **Ubah** untuk surat arsip manual.
+- Keuangan: tampilan tablet dirapikan (kartu 2 kolom, label donut dipotong).
+- "Piutang warga RT" diganti **Piutang kas bapak-bapak**; nama ditampilkan sesuai kepala KK.
+- Tombol **Cetak poster undangan** di Agenda Pertemuan (ikut urutan giliran, bisa per bulan, agenda tersimpan ke dokumen pertemuan).
