@@ -294,3 +294,8 @@ File `.github/workflows/keepalive.yml` mengirim 1 permintaan baca kecil ke Supab
 - Perbaikan ukuran teks saat HP diputar (text-size-adjust + reset viewport); footer hanya hak cipta.
 - Jadwal ronda: Pengaturan > Umum (isi per hari atau "Bagi otomatis dari KK aktif"); tampil di Beranda & Info RT warga dengan penanda giliran keluarga.
 - Tab baru "LPJ & evaluasi" (pengurus): rekap kas, kegiatan, pertemuan, surat, isian evaluasi, unduh PDF. Evaluasi disimpan di arsip/eval-TAHUN.
+
+## Tahap 58
+- Jadwal ronda berbentuk kartu: hari ini disorot, nama petugas berupa chip. Beranda warga & halaman depan hanya menampilkan petugas hari ini (+ giliran keluarga sendiri); jadwal lengkap di pop-up.
+- "Bagi otomatis" hanya laki-laki usia 17-59 dari KK aktif, dibagi merata ke 7 hari.
+- Inventaris: centang "Dapat disewakan" + tarif/satuan/aturan; barang otomatis tampil di Fasilitas & sewa (disimpan sebagai fasilitas "inv-ID", ikut terhapus bila barang dihapus).
