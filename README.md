@@ -313,3 +313,11 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Keuangan: tampilan tablet dirapikan (kartu 2 kolom, label donut dipotong).
 - "Piutang warga RT" diganti **Piutang kas bapak-bapak**; nama ditampilkan sesuai kepala KK.
 - Tombol **Cetak poster undangan** di Agenda Pertemuan (ikut urutan giliran, bisa per bulan, agenda tersimpan ke dokumen pertemuan).
+
+## Tahap 61
+- Tab "Piutang" menjadi **Tunggakan**: dihitung otomatis dari Status iuran (tanpa input manual). Kartu ringkasan dan grafik "Tunggakan terbesar" ikut otomatis. Data piutang lama tetap tersimpan untuk pengingat.
+- Nomor surat berikutnya = nomor tertinggi di riwayat + 1 (juga setelah input manual).
+- Tombol Ubah di riwayat surat dirapikan; daftar surat, pengumuman, dan sosial 2 kolom di desktop.
+- Nama di Infaq & wakaf mengikuti nama pada KK bila cocok.
+- Nama petugas ronda tidak terlihat di mode gelap (warna chip) diperbaiki.
+- TODO: setelah semua data keuangan terinput, sembunyikan tab Tunggakan/Piutang bila tidak diperlukan.
