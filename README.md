@@ -326,3 +326,8 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Pengingat pembayaran memakai data Tunggakan otomatis; label "Kas bapak-bapak".
 - Perbaikan tombol Ubah pada pengumuman (fungsi ganda evForm terpisah menjadi evalForm).
 - Halaman Pengaturan: tata letak kolom rapat tanpa ruang kosong.
+
+## Tahap 63
+- Pengingat pembayaran digabung per KK: satu pesan memuat tunggakan kas bapak-bapak dan kas ibu-ibu (riwayat pengingat lama tetap dikenali).
+- Berkas PDF/Word dirapikan: lebar kolom dihitung dari isi, judul kolom sejajar dengan isi, angka rata kanan, baris selang-seling.
+- Nama pada cetakan (setoran kas, surat, sosial) disesuaikan dengan nama pada KK bila cocok tunggal.
