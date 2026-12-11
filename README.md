@@ -331,3 +331,8 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Pengingat pembayaran digabung per KK: satu pesan memuat tunggakan kas bapak-bapak dan kas ibu-ibu (riwayat pengingat lama tetap dikenali).
 - Berkas PDF/Word dirapikan: lebar kolom dihitung dari isi, judul kolom sejajar dengan isi, angka rata kanan, baris selang-seling.
 - Nama pada cetakan (setoran kas, surat, sosial) disesuaikan dengan nama pada KK bila cocok tunggal.
+
+## Tahap 64
+- LPJ PDF didesain ulang (kop, bagian berwarna, tabel rata, kotak ringkas, tanda tangan, footer halaman).
+- Tabel LPJ di layar rapi (bentrok nama gaya "evt" diperbaiki jadi "lpt").
+- Grafik arus kas: 2 kolom hanya di layar lebar, 1 kolom di HP/tablet; donut ukuran tetap; label bulan selang-seling.

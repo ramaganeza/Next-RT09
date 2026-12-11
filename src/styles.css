@@ -514,7 +514,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sfoot{font-size:.74rem}.sfoot p{margin:0}
 .rnd .rnd-me{margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:.86rem}
 .rnd-l{display:grid;gap:6px;margin-top:8px}.rnd-r{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:.86rem;padding:6px 0;border-bottom:1px solid var(--line)}.rnd-r:last-child{border-bottom:0}.rnd-r b{font-weight:700}.rnd-r span{color:var(--muted);overflow-wrap:anywhere}.rnd-r.now b{color:var(--accent)}.rnd-r.now span{color:var(--ink)}
-.evw{display:grid;gap:12px}.evt{width:100%;border-collapse:collapse;font-size:.85rem}.evt th,.evt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.evt td.n,.evt th.n{text-align:right;font-variant-numeric:tabular-nums}.evt tfoot td{font-weight:700}
+.evw{display:grid;gap:12px}.lpt{width:100%;border-collapse:collapse;font-size:.85rem}.lpt th,.lpt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.lpt td.n,.lpt th.n{text-align:right;font-variant-numeric:tabular-nums}.lpt tfoot td{font-weight:700}
 /* v58: jadwal ronda kartu ringkas + pop-up */
 .rd-l{display:grid;gap:8px;margin-top:10px}.rd-d{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);margin-top:10px}.rd-l .rd-d{margin-top:0}.rd-d.now{background:var(--accent-soft);border-color:var(--accent)}
 .rd-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.88rem}.rd-d.now .rd-h b{color:var(--accent)}
@@ -538,3 +538,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(min-width:1000px){.galg img,.galg img:nth-child(1){aspect-ratio:16/10}}
 /* v62: pengaturan tanpa ruang kosong (kolom rapat) */
 @media(min-width:860px){.st{display:block;columns:2;column-gap:12px}.st>*{break-inside:avoid;margin:0 0 12px;display:block}.st>[style*="grid-column"]{column-span:all}}
+
+.lpt th{font-size:.78rem;color:var(--muted);font-weight:600}.lpt tfoot td{border-top:2px solid var(--line)}
+.charts .g2{grid-template-columns:1fr}@media(min-width:1200px){.charts .g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.charts .viz{display:flex;flex-direction:column}.charts .viz .cs{width:100%}.charts .viz .dn{margin:auto 0}
+.charts .viz .dn .cs{width:190px;max-width:100%;margin:0 auto}.charts .viz .dn{margin:4px 0 0}
