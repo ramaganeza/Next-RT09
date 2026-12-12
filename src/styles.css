@@ -543,3 +543,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .charts .g2{grid-template-columns:1fr}@media(min-width:1200px){.charts .g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .charts .viz{display:flex;flex-direction:column}.charts .viz .cs{width:100%}.charts .viz .dn{margin:auto 0}
 .charts .viz .dn .cs{width:190px;max-width:100%;margin:0 auto}.charts .viz .dn{margin:4px 0 0}
+
+/* v65: tablet */
+button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+@media(max-width:859px){.rwr{grid-column:2;justify-content:flex-start}}
+@media(min-width:600px){.rwl,.sol{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.tl .yrh{grid-column:1/-1;margin:14px 0 2px}.tl .ev .pimgv{max-height:220px}.tl .ev{height:100%}}
+.tgcs{display:none}
+@media(max-width:859px){.tgtb{display:none}.tgcs{display:grid;gap:10px;grid-template-columns:1fr}}
+@media(min-width:600px) and (max-width:859px){.tgcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tgc{display:grid;gap:2px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);align-content:start}
+.tgc .ln{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}.tgc .ln>span{display:grid}.tgc .ln small{font-size:.76rem}.tgc .ln b{white-space:nowrap}
+.tgc .tt{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800}
+.lapg{display:none;align-content:center;gap:8px}.lapg h3{margin:0}.lapg .btn{justify-self:start}
+@media(min-width:600px) and (max-width:959px){.lapg{display:grid}}
+.wfa{display:grid;gap:8px;align-content:start}.wfa .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.wfa h3{margin:0}.wfa .btn{justify-self:start}
+.wfl{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px dashed var(--line);padding-top:6px}
+/* v65: LPJ tidak melebar di HP */
+.evw{grid-template-columns:minmax(0,1fr)}.evw>*{min-width:0}.evw .card{overflow-x:auto}

@@ -336,3 +336,10 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - LPJ PDF didesain ulang (kop, bagian berwarna, tabel rata, kotak ringkas, tanda tangan, footer halaman).
 - Tabel LPJ di layar rapi (bentrok nama gaya "evt" diperbaiki jadi "lpt").
 - Grafik arus kas: 2 kolom hanya di layar lebar, 1 kolom di HP/tablet; donut ukuran tetap; label bulan selang-seling.
+
+## Tahap 65
+- LPJ & evaluasi tidak lagi melebar keluar layar di HP.
+- Tablet: riwayat surat 2 kolom dan tombol Ubah rapi; daftar pengumuman/berita 2 kolom; Tunggakan tampil sebagai kartu (nominal rapi) di bawah 860 px.
+- Tombol Cetak poster undangan terlihat jelas (sebelumnya putih di atas putih).
+- Halaman depan: kartu Laporan & keluhan warga mengisi ruang kosong di tablet.
+- Beranda pengurus: kartu Wi-Fi warga (jaringan, password, status ganti) mengisi ruang kosong.
