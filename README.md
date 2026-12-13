@@ -338,6 +338,8 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Grafik arus kas: 2 kolom hanya di layar lebar, 1 kolom di HP/tablet; donut ukuran tetap; label bulan selang-seling.
 
 ## Tahap 65
+- Pertemuan: Selesai + notulen hanya menandai Selesai setelah notulen tersimpan (dibatalkan = tetap Terjadwal); pertemuan Selesai tanpa notulen mendapat tombol Isi notulensi.
+- Beranda komputer: baris kedua terisi kartu Laporan & masukan warga, Jadwal ronda, Wi-Fi warga.
 - LPJ & evaluasi tidak lagi melebar keluar layar di HP.
 - Tablet: riwayat surat 2 kolom dan tombol Ubah rapi; daftar pengumuman/berita 2 kolom; Tunggakan tampil sebagai kartu (nominal rapi) di bawah 860 px.
 - Tombol Cetak poster undangan terlihat jelas (sebelumnya putih di atas putih).
