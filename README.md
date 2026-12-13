@@ -338,6 +338,8 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Grafik arus kas: 2 kolom hanya di layar lebar, 1 kolom di HP/tablet; donut ukuran tetap; label bulan selang-seling.
 
 ## Tahap 65
+- Keuangan: Tambah pengeluaran menawarkan "+ Laporan baru" untuk bulan berjalan (saldo awal otomatis dari laporan sebelumnya), jadi pengeluaran tiap bulan bisa dicatat.
+- Beranda: Kegiatan terbaru menampilkan 4 item di layar lebar (genap 2 kolom).
 - Pertemuan: Selesai + notulen hanya menandai Selesai setelah notulen tersimpan (dibatalkan = tetap Terjadwal); pertemuan Selesai tanpa notulen mendapat tombol Isi notulensi.
 - Beranda komputer: baris kedua terisi kartu Laporan & masukan warga, Jadwal ronda, Wi-Fi warga.
 - LPJ & evaluasi tidak lagi melebar keluar layar di HP.
