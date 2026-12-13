@@ -338,6 +338,10 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Grafik arus kas: 2 kolom hanya di layar lebar, 1 kolom di HP/tablet; donut ukuran tetap; label bulan selang-seling.
 
 ## Tahap 65
+- Beranda: Pemasukan memakai iuran lunas dari Status iuran bila laporan kas bulan itu belum memuat setoran (diberi keterangan).
+- Label periode kas hanya bulan dan tahun (saldo akhir per periode, form pengeluaran, kartu saldo).
+- Unduh LPJ & evaluasi: pilih Kas Bapak-Bapak, Kas ibu-ibu, atau Gabungan (berkas terpisah).
+- Tambah pengeluaran: pilih Kas (Bapak-Bapak / Ibu-ibu) dulu, lalu bulan laporan.
 - Keuangan: Tambah pengeluaran menawarkan "+ Laporan baru" untuk bulan berjalan (saldo awal otomatis dari laporan sebelumnya), jadi pengeluaran tiap bulan bisa dicatat.
 - Beranda: Kegiatan terbaru menampilkan 4 item di layar lebar (genap 2 kolom).
 - Pertemuan: Selesai + notulen hanya menandai Selesai setelah notulen tersimpan (dibatalkan = tetap Terjadwal); pertemuan Selesai tanpa notulen mendapat tombol Isi notulensi.
