@@ -555,7 +555,7 @@ button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .tgc .ln{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}.tgc .ln>span{display:grid}.tgc .ln small{font-size:.76rem}.tgc .ln b{white-space:nowrap}
 .tgc .tt{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800}
 .lapg{display:none;align-content:center;gap:8px}.lapg h3{margin:0}.lapg .btn{justify-self:start}
-@media(min-width:600px) and (max-width:959px){.lapg{display:grid}}
+@media(min-width:600px){.lapg{display:grid;grid-column:span 2}}
 .wfa{display:grid;gap:8px;align-content:start}.wfa .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.wfa h3{margin:0}.wfa .btn{justify-self:start}
 .wfl{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px dashed var(--line);padding-top:6px}
 /* v65: LPJ tidak melebar di HP */
@@ -563,3 +563,11 @@ button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .mskc{display:grid;gap:8px;align-content:start}.mskc .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.mskc h3{margin:0}.mskc .btn{justify-self:start}.mki{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:6px;color:inherit;text-decoration:none}
 
 .pkseg{display:inline-flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 0 14px}.pkseg button{border:0;background:none;padding:8px 18px;border-radius:99px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}.pkseg button.on{background:var(--accent);color:#fff}
+
+/* v67: grid beranda & halaman depan tanpa ruang kosong */
+.hg{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;align-items:stretch}
+.hg>.msktop{grid-column:1/-1;display:grid}.hg>.msktop>.card{height:auto}
+.mskbot{display:none;margin-top:18px}
+@media(max-width:959px){.hg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.hg{grid-template-columns:minmax(0,1fr)}.hg>.msktop{display:none}.mskbot{display:block}}
+.hg>.card,.hg>.pnext{min-width:0}
