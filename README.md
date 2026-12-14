@@ -362,3 +362,10 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - **Input uang disederhanakan.** Tombol utama Keuangan: "+ Catat uang masuk / keluar". Satu form: pilih masuk atau keluar, kas (Bapak-Bapak/Ibu-Ibu), bulan, jenis (iuran, tunggakan, lain-lain / kategori pengeluaran), keterangan, jumlah. Laporan bulan dibuat otomatis, saldo terhitung sendiri. Form lama jadi "Impor laporan bulanan". Pemasukan bisa dihapus dengan tombol ×.
 - **LPJ**: ada "Rincian pemasukan" (iuran warga, tunggakan, pemasukan lain per keterangan) di layar dan PDF.
 - **Tata letak**: beranda dan halaman depan memakai grid 3 kolom (desktop) / 2 kolom (tablet) tanpa ruang kosong. Di HP kartu Laporan & masukan warga dipindah ke paling bawah beranda.
+
+## Tahap 68
+- Satu tombol input: "+ Catat transaksi kas" (tombol "+ Pengeluaran" dan "Impor laporan bulanan" dihapus; unggah massal tetap lewat "Berkas: unduh / unggah").
+- Tab "Pengeluaran" digabung dengan "Catatan verifikasi" menjadi "Transaksi & verifikasi": riwayat pemasukan (hijau) dan pengeluaran (merah) per bulan per kas, filter kas/jenis, hapus per baris, lalu catatan verifikasi di bawahnya.
+- LPJ: "Rincian pemasukan" dan "Rincian pengeluaran" disusun per kategori (dengan butir di bawahnya), pemasukan hijau dan pengeluaran merah (layar dan PDF). Data lama tanpa kategori dikelompokkan otomatis dari kata kunci keterangan.
+- Kategori baru: pengeluaran "Kegiatan & peringatan"; pemasukan "Donasi & sumbangan" / "Lain-lain".
+- Judul laporan di tab Kas Bapak-Bapak dan Kas ibu-ibu hanya bulan dan tahun.
