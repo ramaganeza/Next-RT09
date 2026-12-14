@@ -571,3 +571,13 @@ button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 @media(max-width:959px){.hg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:599px){.hg{grid-template-columns:minmax(0,1fr)}.hg>.msktop{display:none}.mskbot{display:block}}
 .hg>.card,.hg>.pnext{min-width:0}
+
+/* v68: warna pemasukan (hijau) & pengeluaran (merah) */
+.tin{color:var(--good)}.tout{color:var(--bad)}
+.lph{margin:14px 0 6px;font-size:.95rem}.lph.in{color:var(--good)}.lph.out{color:var(--bad)}
+.lc .lpc td{font-weight:700}.lc.in .lpc td{background:var(--good-soft)}.lc.out .lpc td{background:var(--bad-soft)}
+.lc .lpi td{padding-left:22px;font-size:.8rem;color:var(--muted)}.lc.in tfoot td{color:var(--good)}.lc.out tfoot td{color:var(--bad)}.lc tfoot td{font-weight:800}
+.lpt th.tin{color:var(--good)}.lpt th.tout{color:var(--bad)}
+.stat.trin{border-left:4px solid var(--good)}.stat.trout{border-left:4px solid var(--bad)}.stat.trin b{color:var(--good)}.stat.trout b{color:var(--bad)}
+.trd>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;flex-wrap:wrap}.trd>summary::-webkit-details-marker{display:none}.trs{display:flex;gap:12px;flex-wrap:wrap}
+.trd .lr{border-left:3px solid transparent;padding-left:8px}.trd .lr.lin{border-left-color:var(--good)}.trd .lr.lout{border-left-color:var(--bad)}
