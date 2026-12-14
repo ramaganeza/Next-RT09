@@ -351,3 +351,9 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Tombol Cetak poster undangan terlihat jelas (sebelumnya putih di atas putih).
 - Halaman depan: kartu Laporan & keluhan warga mengisi ruang kosong di tablet.
 - Beranda pengurus: kartu Wi-Fi warga (jaringan, password, status ganti) mengisi ruang kosong.
+
+## Tahap 66
+- **Pertemuan warga dipisah Bapak-Bapak dan Ibu-Ibu.** Halaman Pertemuan punya tab "Bapak-Bapak | Ibu-Ibu". Masing-masing punya jadwal rutin sendiri (Pengaturan > Umum > Jadwal pertemuan), giliran tuan rumah sendiri (urutan, keluarkan, tambah), riwayat, absensi, rekap kehadiran, notulen dan poster undangan sendiri.
+- Data pertemuan lama (tanpa tanda kelompok) otomatis dianggap Bapak-Bapak. Pertemuan baru Ibu-Ibu disimpan dengan `kel:"ibu"`. Pengaturan baru: `jadwalIbu`, `giliranUrutIbu`, dan per-KK `ikutGiliranIbu`. Tidak perlu SQL.
+- Jadwal Ibu-Ibu yang belum diatur mengikuti jadwal Bapak-Bapak sampai diubah.
+- Beranda pengurus, halaman depan, portal warga, notifikasi warga dan kalender menampilkan pertemuan kedua kelompok.
