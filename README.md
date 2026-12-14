@@ -357,3 +357,8 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Data pertemuan lama (tanpa tanda kelompok) otomatis dianggap Bapak-Bapak. Pertemuan baru Ibu-Ibu disimpan dengan `kel:"ibu"`. Pengaturan baru: `jadwalIbu`, `giliranUrutIbu`, dan per-KK `ikutGiliranIbu`. Tidak perlu SQL.
 - Jadwal Ibu-Ibu yang belum diatur mengikuti jadwal Bapak-Bapak sampai diubah.
 - Beranda pengurus, halaman depan, portal warga, notifikasi warga dan kalender menampilkan pertemuan kedua kelompok.
+
+## Tahap 67
+- **Input uang disederhanakan.** Tombol utama Keuangan: "+ Catat uang masuk / keluar". Satu form: pilih masuk atau keluar, kas (Bapak-Bapak/Ibu-Ibu), bulan, jenis (iuran, tunggakan, lain-lain / kategori pengeluaran), keterangan, jumlah. Laporan bulan dibuat otomatis, saldo terhitung sendiri. Form lama jadi "Impor laporan bulanan". Pemasukan bisa dihapus dengan tombol ×.
+- **LPJ**: ada "Rincian pemasukan" (iuran warga, tunggakan, pemasukan lain per keterangan) di layar dan PDF.
+- **Tata letak**: beranda dan halaman depan memakai grid 3 kolom (desktop) / 2 kolom (tablet) tanpa ruang kosong. Di HP kartu Laporan & masukan warga dipindah ke paling bawah beranda.
