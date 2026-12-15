@@ -35,7 +35,15 @@ function tagFix(){const iu=data.iuran||{},now=new Date(),cur=now.getFullYear()+"
  return (data.tagihan||[]).filter(x=>!(x.jenis==="ibu"?lunas(iu.ibu):lunas(iu)))}
 async function loadNotif(){const f=data.keluarga,tg=tagFix(),tot=tg.reduce((s,x)=>s+(+x.jumlah||0),0),L=[],today=new Date().toISOString().slice(0,10);
  if(tot>0)L.push({id:"tag-"+tg.map(x=>x.periode+x.jenis).join(","),t:"Tagihan iuran belum terbayar",d:rp(tot)+" · lihat rincian di menu Tagihan",k:"tag",go:"tag"});
- (data.surat||[]).slice(0,3).forEach(x=>{if(x.status==="terbit")L.push({id:"sur-"+x.id+x.status,t:"Surat sudah terbit",d:x.jenis+" a.n. "+x.nama+" (No. "+(x.nomor||"-")+"). Silakan ambil dari pengurus RT.",k:"sur",go:"sur"});else if(x.status==="ditolak")L.push({id:"sur-"+x.id+x.status,t:"Pengajuan surat ditolak",d:x.jenis+" a.n. "+x.nama+". Hubungi pengurus RT.",k:"sur",go:"sur"})});
+ (data.surat||[]).slice(0,5).forEach(x=>{const dt=x.jenis+" a.n. "+x.nama;
+  if(x.status==="terbit")L.push({id:"sur-"+x.id+x.status,t:"Surat sudah terbit",d:dt+" (No. "+(x.nomor||"-")+"). Silakan ambil dari pengurus RT.",k:"sur",go:"sur"});
+  else if(x.status==="ditolak")L.push({id:"sur-"+x.id+x.status,t:"Pengajuan surat ditolak",d:dt+". Hubungi pengurus RT.",k:"sur",go:"sur"});
+  else L.push({id:"sur-"+x.id+"menunggu",t:"Pengajuan surat diterima",d:dt+". Menunggu persetujuan Ketua RT.",k:"sur",go:"sur"})});
+ try{const r=await rpc("status_pengajuan_warga",{p_kk:cred.kk,p_nik:cred.nik||""});
+  if(Array.isArray(r))r.slice(0,8).forEach(x=>{const i=x.isi||{},nm=x.jenis==="laporan"?(i.kategori||"Laporan"):x.jenis==="pesanan"?(i.produk||"Pesanan"):x.jenis==="umkm"?(i.nama||"Usaha"):(i.aset||"Fasilitas"),
+   jd={laporan:"Laporan",pesanan:"Pesanan",umkm:"Pendaftaran usaha",sewa:"Pengajuan sewa"}[x.jenis]||"Pengajuan",
+   tx={baru:"Diterima pengurus. Menunggu diproses.",diproses:"Sedang diproses oleh pengurus.",ditolak:"Ditolak. Hubungi pengurus RT untuk keterangan.",selesai:{laporan:"Sudah ditangani pengurus.",pesanan:"Pesanan selesai diproses pengurus.",umkm:"Disetujui dan sudah tayang di halaman UMKM warga.",sewa:"Disetujui dan masuk kalender RT."}[x.jenis]||"Selesai."}[x.status];
+   if(tx)L.push({id:"msk-"+x.id+x.status,t:jd+": "+nm,d:tx,k:"bel"})})}catch(e){}
  try{const [p,g]=await Promise.all([sb.from("docs").select("id,data").eq("coll","pertemuan"),sb.from("docs").select("id,data").eq("coll","kegiatan")]);
   const pl=(p.data||[]).map(r=>r.data).filter(x=>x&&x.tanggal>=today&&x.status!=="batal"&&x.status!=="selesai").sort((a,b)=>a.tanggal.localeCompare(b.tanggal)),nxB=pl.find(x=>x.kel!=="ibu"),nxI=pl.find(x=>x.kel==="ibu");
   NXT=nxB||null;NXI=nxI||null;[[nxB,"Bapak-Bapak"],[nxI,"Ibu-Ibu"]].forEach(([nx,g])=>{if(nx)L.push({id:"pert-"+g+nx.tanggal,t:"Pertemuan "+g+" berikutnya",d:tglID(nx.tanggal)+(nx.tuanRumahNama?" · rumah "+nx.tuanRumahNama:""),k:"kel"})});
@@ -164,7 +172,7 @@ function ajukan(){const f=data.keluarga,ang=(f.anggota||[]).filter(a=>(a.status|
  $("#bk").onclick=home;$("#sf").onsubmit=async e=>{e.preventDefault();const j=JENIS.find(x=>x[0]===$("#j").value);
   const a=await rpc("warga_ajukan_surat",{p_kk:cred.kk,p_nik:cred.nik,p_nama:$("#n").value,p_jenis:j[0],p_layout:j[1],p_keperluan:$("#k").value.trim()||j[2]});if(a.error){$("#e").textContent=err(a);return}
   const r=await rpc("warga_masuk",{p_kk:cred.kk,p_nik:cred.nik});if(!r.error)data=r;toast("Pengajuan terkirim, menunggu persetujuan Ketua RT");home()}}
-window.RT_WARGA={pending(){const s=sget();return !!(s&&s.open)},mount(el,onClose){box=el;closeCb=()=>{const s=sget();if(s)sset({kk:s.kk,open:0});onClose&&onClose()};cred=null;data=null;const s=sget();
+window.RT_WARGA={kk(){return cred?cred.kk:""},pending(){const s=sget();return !!(s&&s.open)},mount(el,onClose){box=el;closeCb=()=>{const s=sget();if(s)sset({kk:s.kk,open:0});onClose&&onClose()};cred=null;data=null;const s=sget();
  if(!s){login();return}sset({kk:s.kk,open:1});el.innerHTML='<div class="dlg" style="margin:6px auto;max-width:520px;animation:none"><p class="muted">Memuat data keluarga…</p></div>';
  rpc("warga_masuk",{p_kk:s.kk,p_nik:""}).then(d=>{if(!d||d.error){sset(null);login();return}cred={kk:s.kk,nik:""};data=d;tab="beranda";home()}).catch(()=>{sset(null);login()})}};
 })();

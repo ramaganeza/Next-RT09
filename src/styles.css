@@ -590,3 +590,9 @@ button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .trtools select{flex:1 1 0;min-width:0}
 @media(max-width:599px){.trsum{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trsum .stat{padding:12px}.trsum .stat b{font-size:1.05rem;overflow-wrap:anywhere}.trsum .stat span{font-size:.72rem}
  .trsum .trn{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;padding:10px 12px}.trsum .trn b{font-size:1.05rem}.trsum .trn span{margin:0}}
+
+/* v70: kartu pertemuan seragam dengan kartu lain; tabel grafik per tahun */
+.pnext span{font:600 .98rem var(--f-display);letter-spacing:-.012em;text-transform:none;color:var(--ink)}
+.pnext b{font:600 .95rem var(--f-body);margin:6px 0 4px;color:var(--ink)}
+.pnext p{font-size:.88rem}.pnext .pn2{font-size:.85rem}
+.tbl tr.yrw th{background:var(--chip);text-align:left;font-size:.8rem;color:var(--muted);letter-spacing:.04em}
