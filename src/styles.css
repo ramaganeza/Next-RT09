@@ -581,3 +581,12 @@ button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .stat.trin{border-left:4px solid var(--good)}.stat.trout{border-left:4px solid var(--bad)}.stat.trin b{color:var(--good)}.stat.trout b{color:var(--bad)}
 .trd>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;flex-wrap:wrap}.trd>summary::-webkit-details-marker{display:none}.trs{display:flex;gap:12px;flex-wrap:wrap}
 .trd .lr{border-left:3px solid transparent;padding-left:8px}.trd .lr.lin{border-left-color:var(--good)}.trd .lr.lout{border-left-color:var(--bad)}
+
+/* v69: kartu pertemuan lebih tenang; ringkasan transaksi rapat di HP */
+.pnext{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:none}
+.pnext::after{display:none}.pnext span{opacity:1;color:var(--muted);letter-spacing:.06em}.pnext b{font-size:1.12rem;color:var(--ink);margin:3px 0 4px}.pnext p{opacity:1;color:var(--ink);font-size:.92rem}.pnext .pn2{color:var(--muted);opacity:1!important}
+.pnb,button.pnb{background:transparent;color:var(--accent);border:1px solid var(--line);margin-top:10px;padding:7px 14px}.pnb:hover{background:var(--accent-soft)}
+.trsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.trsum .stat{min-width:0}
+.trtools select{flex:1 1 0;min-width:0}
+@media(max-width:599px){.trsum{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trsum .stat{padding:12px}.trsum .stat b{font-size:1.05rem;overflow-wrap:anywhere}.trsum .stat span{font-size:.72rem}
+ .trsum .trn{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;padding:10px 12px}.trsum .trn b{font-size:1.05rem}.trsum .trn span{margin:0}}
