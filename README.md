@@ -369,3 +369,16 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - LPJ: "Rincian pemasukan" dan "Rincian pengeluaran" disusun per kategori (dengan butir di bawahnya), pemasukan hijau dan pengeluaran merah (layar dan PDF). Data lama tanpa kategori dikelompokkan otomatis dari kata kunci keterangan.
 - Kategori baru: pengeluaran "Kegiatan & peringatan"; pemasukan "Donasi & sumbangan" / "Lain-lain".
 - Judul laporan di tab Kas Bapak-Bapak dan Kas ibu-ibu hanya bulan dan tahun.
+
+## Tahap 69
+- Kartu "Pertemuan berikutnya" (beranda, halaman depan, portal warga) tidak lagi hijau penuh: kartu putih bergaris aksen tipis, tombol outline.
+- Aturan & SOP RT tampil di Info RT area warga (di bawah Visi & misi) bila pengurus sudah menyimpannya lewat Profil RT > Aturan & SOP.
+- Tab Transaksi & verifikasi di HP: ringkasan 2 kartu + 1 baris jumlah transaksi, dua filter sejajar, tanpa ruang kosong.
+
+## Tahap 70
+- Kartu pertemuan: font dan ukuran seragam dengan kartu lain.
+- Perbaikan teks denah wilayah (kode `${...}` yang tampil).
+- Grafik arus kas > "Lihat sebagai tabel": terbaru di atas, dikelompokkan per tahun.
+- Notifikasi Area Warga menampilkan progres surat, laporan, pesanan, pendaftaran usaha, dan sewa dari area pengurus. **Jalankan `supabase/tahap70_status_pengajuan.sql`** (sekali) agar progres laporan/pesanan/usaha/sewa muncul.
+- "Daftarkan usaha" punya kolom foto; foto ikut tayang saat pengurus menekan "Tayangkan" (butuh SQL di atas).
+- Berkas Excel/PDF/Word pengeluaran kas: judul memakai bulan dan tahun, kolom kategori terisi otomatis.
