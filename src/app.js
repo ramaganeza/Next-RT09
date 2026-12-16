@@ -96,7 +96,7 @@ function confirmM(text,yes,label="Ya, lanjutkan"){modal(`<h3>Konfirmasi</h3><p s
 
 /* ---- tampilan ---- */
 function head(){return `<div class="top"><div class="brand"><img class="logo" src="${LG()}" alt="Logo"><div><b>${esc(BN())}</b><span>Kel. ${esc(S.set.kelurahan)}, ${esc(S.set.kota)}</span></div></div>
- <span class="pill ${S.admin?"p-gold":"p-mute"}">${S.admin?"Pengurus (dapat mengubah) · v73":"Hanya lihat"}</span>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm lob" data-signout="1" aria-label="Keluar dari akun" title="Keluar">${ic("out")}<span>Keluar</span></button>`:""}</div>`}
+ <span class="pill ${S.admin?"p-gold":"p-mute"}">${S.admin?"Pengurus (dapat mengubah) · v74":"Hanya lihat"}</span>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm lob" data-signout="1" aria-label="Keluar dari akun" title="Keluar">${ic("out")}<span>Keluar</span></button>`:""}</div>`}
 function render(){
   const a=$("#app");applyTema();
   if(!S.db&&MODE==="pengurus"){a.innerHTML=vLogin();bind7();return}
@@ -644,7 +644,7 @@ function shellHtml(tabs,content){
   const main=tabs.slice(0,S.admin?4:3),more=tabs.slice(main.length);
   return `<div class="shell"><aside class="side" aria-label="Menu utama"><div class="brand"><img class="logo" src="${LG()}" alt="Logo"><div><b>${esc(BS())}</b><span>Kel. ${esc(S.set.kelurahan)}</span></div></div>
    ${S.admin?`<button class="sbtn" id="sbtn" aria-label="Cari">${ic("cari")}<span>Cari…</span><kbd>Ctrl K</kbd></button>`:""}
-   <nav class="snav">${tabs.map(t=>lk(t)).join("")}</nav>${albumA("alb",1)}<span class="pill ${S.admin?"p-gold":"p-mute"}" style="align-self:flex-start">${S.admin?"Pengurus (dapat mengubah) · v73":"Hanya lihat"}</span>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm" data-signout="1" style="align-self:flex-start">Keluar</button>`:""}</aside>
+   <nav class="snav">${tabs.map(t=>lk(t)).join("")}</nav>${albumA("alb",1)}<span class="pill ${S.admin?"p-gold":"p-mute"}" style="align-self:flex-start">${S.admin?"Pengurus (dapat mengubah) · v74":"Hanya lihat"}</span>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm" data-signout="1" style="align-self:flex-start">Keluar</button>`:""}</aside>
   <main class="mn ${S.anim?"anim":""}" id="mn"><div class="mtop"><div class="brand"><img class="logo" src="${LG()}" alt="Logo"><div><b>${esc(BS())}</b><span>${S.admin?"Pengurus":"Hanya lihat"}</span></div></div><span style="display:flex;gap:8px">${window.__mode?window.__mode.btn():""}${albumU()&&albumOk(albumU())?`<a class="ib" href="${esc(albumU())}" target="_blank" rel="noopener noreferrer" aria-label="Album foto">${ic("foto")}</a>`:""}${S.admin?`<button class="ib" id="sbtn2" aria-label="Cari">${ic("cari")}</button>`:""}${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn sm lob" data-signout="1" aria-label="Keluar dari akun" title="Keluar">${ic("out")}<span>Keluar</span></button>`:""}</span></div>${content}</main></div>
   <nav class="bnav" aria-label="Menu bawah">${main.map(t=>lk(t)).join("")}${more.length?`<button id="menuBtn" aria-label="Menu lainnya">${ic("menu")}<span>Menu</span>${more.some(t=>tabBadge(t[0]))?'<span class="bdg">!</span>':""}</button>`:""}</nav>`}
 function openMenu(){const tabs=TABS.filter(t=>(!t[2]||S.admin)&&!hid(t[0]));modal(`<div class="row"><h3>Menu</h3><button class="btn sm" id="mc">Tutup</button></div><div class="mgrid">${tabs.map(t=>`<a href="#${t[0]}" ${S.tab===t[0]?'aria-current="page"':""}>${ic(t[0])}<span>${t[1]}</span>${bdgH(t[0])}</a>`).join("")}${albumA("",1)}</div>${MODE==="publik"&&S.admin&&window.RT_AUTH?`<button class="btn" id="outM" style="width:100%;margin-top:12px">Keluar dari akun</button>`:""}`);$("#mc").onclick=closeM;const om=$("#outM");if(om)om.onclick=()=>window.RT_AUTH.signOut();const ma=$("#mAlb");if(ma)ma.onclick=e=>{e.preventDefault();closeM();setForm("album")};document.querySelectorAll(".mgrid a:not(#mAlb)").forEach(a=>a.addEventListener("click",()=>setTimeout(closeM,0)))}
@@ -943,7 +943,7 @@ const FMT=[["xlsx","Excel (.xlsx)"],["pdf","PDF"],["doc","Word (.doc)"]];
 const numF=n=>typeof n==="number"?n.toLocaleString("id-ID"):String(n==null?"":n);
 async function saveBlob(fn,blob,ok){if(DEMO)return premium("Mengunduh berkas");try{if(S.dl)await S.dl.save({filename:fn,data:blob});else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}toast(ok||"Berkas disimpan")}catch(e){if(!(e&&e.code==="declined"))toast("Gagal menyimpan berkas")}}
 async function dsXlsx(ds){const X=await loadXLSX(),wb=X.utils.book_new();
-  ds.sheets.forEach(sh=>{const ws=X.utils.aoa_to_sheet([sh.kolom,...sh.baris]);ws["!cols"]=sh.kolom.map((k,i)=>({wch:Math.min(46,Math.max(String(k).length,...sh.baris.map(r=>String(r[i]==null?"":r[i]).length))+2)}));X.utils.book_append_sheet(wb,ws,String(sh.nama).replace(/[\\/?*\[\]:]/g,"").slice(0,31))});
+  ds.sheets.filter(sh=>!sh.cetak).forEach(sh=>{const ws=X.utils.aoa_to_sheet([sh.kolom,...sh.baris]);ws["!cols"]=sh.kolom.map((k,i)=>({wch:Math.min(46,Math.max(String(k).length,...sh.baris.map(r=>String(r[i]==null?"":r[i]).length))+2)}));X.utils.book_append_sheet(wb,ws,String(sh.nama).replace(/[\\/?*\[\]:]/g,"").slice(0,31))});
   return new Blob([X.write(wb,{type:"array",bookType:"xlsx"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 const TONE={good:[16,120,64],bad:[184,38,38],warn:[170,100,0],mut:[150,150,150]},toneCss=t=>t?"color:rgb("+TONE[t].join(",")+");":"";
 const dsNum=(sh)=>sh.kolom.map((k,i)=>sh.baris.length>0&&sh.baris.every(r=>typeof r[i]==="number"||r[i]===""||r[i]==null)&&!/^no$/i.test(String(k)));
@@ -953,6 +953,13 @@ function dsPdf(ds){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Erro
   const head=()=>{try{d.addImage(LG(),LGF(),M,M-2,14,14)}catch(e){}d.setTextColor(0);d.setFont("helvetica","bold");d.setFontSize(13);d.text(ds.judul,M+17,M+4);d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(90);d.text(S.set.namaRT+" / "+S.set.rw+", Kel. "+S.set.kelurahan+"  |  dicetak "+fmtTglS(iso(new Date())),M+17,M+9.5);d.setTextColor(0);d.setDrawColor(190);d.line(M,M+14,PW-M,M+14);y=M+19};
   head();
   if(ds.catatan){d.setFont("helvetica","italic");d.setFontSize(8);d.setTextColor(90);const cl=d.splitTextToSize(ds.catatan,TW);d.text(cl,M,y-2);y+=cl.length*3.6+1;d.setTextColor(0)}
+  const drawChart=c=>{const H=56,x0=M+15,x1=M+TW-2,pt=y+7,pb=y+H-9,ph=pb-pt,n=c.lb.length,sl=(x1-x0)/n,mx=Math.max(1,...c.masuk,...c.keluar,...c.saldo),pw=Math.pow(10,Math.floor(Math.log10(mx/4))),st=[1,2,2.5,5,10].map(f=>f*pw).find(v=>v*4>=mx),top=st*4,yv=v=>pb-(Math.max(0,v)/top)*ph,fm=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0).replace(".",",")+" jt":(v/1e3).toFixed(0)+" rb";
+    d.setLineWidth(.12);d.setFont("helvetica","normal");d.setFontSize(6.5);
+    for(let g=0;g<=4;g++){const v=top*g/4,yy=yv(v);d.setDrawColor(g?225:150);d.line(x0,yy,x1,yy);d.setTextColor(110);d.text(fm(v),x0-1.5,yy+1.2,{align:"right"})}
+    const bw=Math.min(5,sl*.3);c.lb.forEach((l,i)=>{const cx=x0+sl*(i+.5);d.setFillColor(...TONE.good);d.rect(cx-bw-.2,yv(c.masuk[i]),bw,pb-yv(c.masuk[i]),"F");d.setFillColor(...TONE.bad);d.rect(cx+.2,yv(c.keluar[i]),bw,pb-yv(c.keluar[i]),"F");if(n<=16||i%2===0){d.setTextColor(90);d.text(l,cx,pb+3.6,{align:"center"})}});
+    d.setDrawColor(40,80,170);d.setLineWidth(.5);c.saldo.forEach((v,i)=>{const cx=x0+sl*(i+.5);if(i){const px=x0+sl*(i-.5);d.line(px,yv(c.saldo[i-1]),cx,yv(v))}});d.setFillColor(40,80,170);c.saldo.forEach((v,i)=>d.circle(x0+sl*(i+.5),yv(v),.7,"F"));
+    const lg=[["Pemasukan",TONE.good],["Pengeluaran",TONE.bad],["Saldo akhir",[40,80,170]]];let lx=x1-96;lg.forEach(([t,col])=>{d.setFillColor(...col);d.rect(lx,y+1.2,2.6,2.6,"F");d.setTextColor(60);d.text(t,lx+3.8,y+3.4);lx+=32});
+    d.setTextColor(0);y+=H};
   ds.sheets.forEach(sh=>{
     const n=sh.kolom.length,num=dsNum(sh),ctr=sh.kolom.map(k=>/^no$/i.test(String(k)));
     const tw=(t,b)=>{d.setFont("helvetica",b?"bold":"normal");d.setFontSize(8.5);return d.getTextWidth(String(t))};
@@ -962,8 +969,9 @@ function dsPdf(ds){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Erro
     if(sum>TW){const fx=cw.reduce((a,w,i)=>a+(num[i]||ctr[i]?w:mn[i]),0),flex=cw.reduce((a,w,i)=>a+(num[i]||ctr[i]?0:w-mn[i]),0),room=TW-fx;
       cw=cw.map((w,i)=>num[i]||ctr[i]?w:mn[i]+(flex>0?Math.max(0,room)*(w-mn[i])/flex:0));sum=cw.reduce((a,b)=>a+b,0);if(sum>TW)cw=cw.map(w=>w*TW/sum)}
     else{const tx=cw.reduce((a,w,i)=>a+(num[i]||ctr[i]?0:w),0),ex=TW-sum;cw=cw.map((w,i)=>num[i]||ctr[i]||tx<=0?w:w+ex*w/tx);if(tx<=0)cw=cw.map(w=>w*TW/sum)}
-    if(y>PH-34){d.addPage();y=M}
+    if(y>PH-(sh.chart?92:34)){d.addPage();y=M}
     if(ds.sheets.length>1){d.setFont("helvetica","bold");d.setFontSize(10.5);if(sh.nmTone)d.setTextColor(...TONE[sh.nmTone]);else d.setTextColor(0);d.text(String(sh.nama),M,y+3);y+=7}
+    if(sh.chart)drawChart(sh.chart);
     const al=(l,i,x,yy)=>{const inner=cw[i]-2*PAD;if(num[i])d.text(l,x+cw[i]-PAD,yy,{align:"right"});else if(ctr[i])d.text(l,x+cw[i]/2,yy,{align:"center"});else d.text(l,x+PAD,yy)};
     const row=(vals,kind,zebra)=>{const bold=kind!==0;d.setFont("helvetica",bold?"bold":"normal");d.setFontSize(8.5);const ls=vals.map((v,i)=>d.splitTextToSize(numF(v),Math.max(4,cw[i]-2*PAD))),h=Math.max(...ls.map(l=>l.length))*LH+2.8;
       if(y+h>PH-M-8){d.addPage();y=M;if(kind!==1)row(sh.kolom,1);d.setFont("helvetica",bold?"bold":"normal");d.setFontSize(8.5)}
@@ -1008,8 +1016,13 @@ function kasDs(js,only){const L=kasAll(js),A=[],M=[],K=[];
     (k.setoranWajib||[]).forEach(s=>M.push([kn,k.periode,"Setoran wajib",kkNm(s.nama),s.jumlah||0,s.ket||""]));(k.setoranPiutang||[]).forEach(s=>M.push([kn,k.periode,"Setoran tunggakan",kkNm(s.nama),s.jumlah||0,s.ket||""]));(k.pemasukanLain||[]).forEach(s=>M.push([kn,k.periode,"Pemasukan lain",s.ket||"",s.jumlah||0,""]));
     (k.pengeluaran||[]).forEach(s=>K.push([kn,k.periode,katKeluar(s),s.ket||"",s.jumlah||0]))});
   const pos=v=>Number(v)>0,sA={nama:"Arus kas",kolom:["Kas","Periode","Judul","Saldo awal","Setoran wajib","Setoran tunggakan","Pemasukan lain","Total pengeluaran","Saldo akhir"],baris:A,warna:(v,i,k)=>k===1?"":(i>=4&&i<=6&&pos(v)?"good":i===7&&pos(v)?"bad":"")},sM={nama:"Pemasukan",kolom:["Kas","Periode","Jenis","Nama / keterangan","Jumlah","Catatan"],baris:M,hdr:[222,240,228],nmTone:"good",warna:(v,i,k)=>k===1?"":(i===4&&pos(v)?"good":"")},sK={nama:"Pengeluaran",kolom:["Kas","Periode","Kategori","Keterangan","Jumlah"],baris:K,foot:["Total","","","",K.reduce((s,r)=>s+r[4],0)],hdr:[250,226,224],nmTone:"bad",warna:(v,i,k)=>k===1?"":(i===4&&pos(v)?"bad":"")};
+  const mS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],gs=only==="trx"?[]:js.map(j=>{const ks=L.filter(k=>k.jenis===j);if(!ks.length)return null;
+    const rw=ks.map(k=>{const tw=k.totalWajib!=null?k.totalWajib:sumJ(k.setoranWajib),tp=k.totalPiutang!=null?k.totalPiutang:sumJ(k.setoranPiutang),m=tw+tp+sumJ(k.pemasukanLain),x=k.totalKeluar||0;return {lb:mS[+k.periode.slice(5)-1]+" "+k.periode.slice(2,4),m,x,sd:k.saldoAkhir||0}});
+    const sm=rw.reduce((a,r)=>a+r.m,0),sx=rw.reduce((a,r)=>a+r.x,0);
+    return {nama:"Grafik dan ringkasan "+KAS_N[j],cetak:true,chart:{lb:rw.map(r=>r.lb),masuk:rw.map(r=>r.m),keluar:rw.map(r=>r.x),saldo:rw.map(r=>r.sd)},kolom:["Bulan","Pemasukan","Pengeluaran","Selisih","Saldo akhir"],baris:rw.map(r=>[r.lb,r.m,r.x,r.m-r.x,r.sd]),foot:["Total",sm,sx,sm-sx,rw[rw.length-1].sd],
+      warna:(v,i,k)=>k===1?"":(i===1&&Number(v)>0?"good":i===2&&Number(v)>0?"bad":i===3?(Number(v)>0?"good":Number(v)<0?"bad":""):"")}}).filter(Boolean);
   const nmK=js.length>1?"gabungan Bapak-Bapak & Ibu-Ibu":KAS_N[js[0]].replace(/^Kas /,"");
-  return {judul:only==="trx"?"Laporan transaksi kas "+nmK:"Arus kas "+nmK,sheets:only==="trx"?[sM,sK]:[sA,sM,sK]}}
+  return {judul:only==="trx"?"Laporan transaksi kas "+nmK:"Arus kas "+nmK,sheets:only==="trx"?[sM,sK]:[sA,...gs,sM,sK]}}
 function impKas(wb){
   const A=sheetObj(wb,"arus kas"),M=sheetObj(wb,"pemasukan"),K=sheetObj(wb,"pengeluaran");
   if(!A&&!M&&!K)return {msg:"Sheet 'Arus kas', 'Pemasukan', atau 'Pengeluaran' tidak ditemukan. Gunakan berkas hasil unduhan."};

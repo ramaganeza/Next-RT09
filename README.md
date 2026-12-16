@@ -399,3 +399,6 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Semua berkas keuangan punya pilihan kelompok: Kas (gabungan / Bapak-Bapak / Ibu-Ibu) untuk arus kas dan transaksi; Kelompok untuk Status iuran dan Tunggakan.
 - Tab Transaksi & verifikasi: berkas kini "Berkas transaksi kas" (Pemasukan + Pengeluaran, tanpa ringkasan saldo). Berkas arus kas tetap memuat ringkasan saldo + Pemasukan + Pengeluaran.
 - PDF/Word diberi warna: pemasukan hijau, pengeluaran merah, lunas/lancar hijau, belum/nunggak merah, menunggu konfirmasi kuning. (Excel tidak berwarna.)
+
+## Tahap 74
+- PDF Berkas arus kas: setelah tabel Arus kas dan sebelum rincian Pemasukan/Pengeluaran, ditambah grafik (batang pemasukan hijau, pengeluaran merah, garis saldo akhir) dan tabel ringkasan per bulan (pemasukan, pengeluaran, selisih, saldo akhir, total) untuk tiap kas. Gabungan menampilkan satu grafik per kas. Word memuat tabelnya saja; Excel tidak memuat sheet grafik.
