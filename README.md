@@ -382,3 +382,8 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Notifikasi Area Warga menampilkan progres surat, laporan, pesanan, pendaftaran usaha, dan sewa dari area pengurus. **Jalankan `supabase/tahap70_status_pengajuan.sql`** (sekali) agar progres laporan/pesanan/usaha/sewa muncul.
 - "Daftarkan usaha" punya kolom foto; foto ikut tayang saat pengurus menekan "Tayangkan" (butuh SQL di atas).
 - Berkas Excel/PDF/Word pengeluaran kas: judul memakai bulan dan tahun, kolom kategori terisi otomatis.
+
+## Tahap 71
+- Status iuran: tombol "Form catat fisik" diganti "Unduh status iuran" (Excel/PDF/Word, kondisi terkini per tanggal cetak: status 12 bulan, bulan belum bayar, tunggakan) dan "Form kosong" (PDF cetak, tahun otomatis mengikuti saat diunduh, tanpa pilihan tahun).
+- Berkas Tunggakan: hanya kondisi terkini per bulan (dihitung dari Status iuran), plus sheet rincian per bulan. Riwayat piutang lama tidak ikut diunduh, dan unggah berkas piutang dihapus.
+- Istilah "piutang" di tampilan dan berkas diganti "tunggakan" (kolom "Setoran tunggakan"; unggahan lama berjudul "Setoran piutang" tetap terbaca).
