@@ -394,3 +394,8 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Form iuran kosong: tanpa baris kosong tambahan, tinggi baris menyesuaikan jumlah KK agar muat 2 halaman per kelompok.
 - Tombol "Sinkronkan tagihan" dihapus (sinkron sudah otomatis saat status disimpan).
 - Halaman Grafik arus kas: tombol Berkas dan Putar ulang animasi sejajar dengan pilihan kas.
+
+## Tahap 73
+- Semua berkas keuangan punya pilihan kelompok: Kas (gabungan / Bapak-Bapak / Ibu-Ibu) untuk arus kas dan transaksi; Kelompok untuk Status iuran dan Tunggakan.
+- Tab Transaksi & verifikasi: berkas kini "Berkas transaksi kas" (Pemasukan + Pengeluaran, tanpa ringkasan saldo). Berkas arus kas tetap memuat ringkasan saldo + Pemasukan + Pengeluaran.
+- PDF/Word diberi warna: pemasukan hijau, pengeluaran merah, lunas/lancar hijau, belum/nunggak merah, menunggu konfirmasi kuning. (Excel tidak berwarna.)
