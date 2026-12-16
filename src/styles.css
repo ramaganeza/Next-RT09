@@ -596,3 +596,6 @@ button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .pnext b{font:600 .95rem var(--f-body);margin:6px 0 4px;color:var(--ink)}
 .pnext p{font-size:.88rem}.pnext .pn2{font-size:.85rem}
 .tbl tr.yrw th{background:var(--chip);text-align:left;font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+/* v72: kontrol grafik sejajar */
+.gctl{align-items:center}.gctl .gtl{margin-left:auto;display:flex;gap:8px;align-items:center}.gctl .gtl .btn{min-height:38px;white-space:nowrap}
+.gctl .gtl .btn{display:inline-flex;align-items:center;gap:6px;padding-top:0;padding-bottom:0}.gctl .gtl .btn .dsk{display:inline}

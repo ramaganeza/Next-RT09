@@ -387,3 +387,10 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Status iuran: tombol "Form catat fisik" diganti "Unduh status iuran" (Excel/PDF/Word, kondisi terkini per tanggal cetak: status 12 bulan, bulan belum bayar, tunggakan) dan "Form kosong" (PDF cetak, tahun otomatis mengikuti saat diunduh, tanpa pilihan tahun).
 - Berkas Tunggakan: hanya kondisi terkini per bulan (dihitung dari Status iuran), plus sheet rincian per bulan. Riwayat piutang lama tidak ikut diunduh, dan unggah berkas piutang dihapus.
 - Istilah "piutang" di tampilan dan berkas diganti "tunggakan" (kolom "Setoran tunggakan"; unggahan lama berjudul "Setoran piutang" tetap terbaca).
+
+## Tahap 72
+- Berkas Tunggakan: sheet "Rincian per bulan" dihapus, kolom periode dipersingkat (Jul 2025 s.d Des 2026).
+- Berkas Status iuran: ada pilihan tahun; bulan ditulis V/X/K dengan keterangan di bawah judul; kolom lebih rapi.
+- Form iuran kosong: tanpa baris kosong tambahan, tinggi baris menyesuaikan jumlah KK agar muat 2 halaman per kelompok.
+- Tombol "Sinkronkan tagihan" dihapus (sinkron sudah otomatis saat status disimpan).
+- Halaman Grafik arus kas: tombol Berkas dan Putar ulang animasi sejajar dengan pilihan kas.
