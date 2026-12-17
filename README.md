@@ -402,3 +402,10 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 
 ## Tahap 74
 - PDF Berkas arus kas: setelah tabel Arus kas dan sebelum rincian Pemasukan/Pengeluaran, ditambah grafik (batang pemasukan hijau, pengeluaran merah, garis saldo akhir) dan tabel ringkasan per bulan (pemasukan, pengeluaran, selisih, saldo akhir, total) untuk tiap kas. Gabungan menampilkan satu grafik per kas. Word memuat tabelnya saja; Excel tidak memuat sheet grafik.
+
+## Tahap 75
+- Tombol × di Daftar setoran diperbaiki (bentrok nama atribut dengan Kotak masuk).
+- Keterangan iuran bisa rentang bulan (mis. "Iuran bln. Juli s.d Desember 26"); nominal otomatis bila kosong.
+- Tombol ✎ ubah setoran, tombol "Ubah" saldo awal, dan "Samakan dengan saldo akhir sebelumnya".
+- Perubahan di satu bulan otomatis menggeser saldo bulan-bulan sesudahnya (grafik ikut nyambung).
+- HP: baris tombol Status iuran dirapikan; latar blur di bawah menu melayang.
