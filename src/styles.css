@@ -599,3 +599,13 @@ button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 /* v72: kontrol grafik sejajar */
 .gctl{align-items:center}.gctl .gtl{margin-left:auto;display:flex;gap:8px;align-items:center}.gctl .gtl .btn{min-height:38px;white-space:nowrap}
 .gctl .gtl .btn{display:inline-flex;align-items:center;gap:6px;padding-top:0;padding-bottom:0}.gctl .gtl .btn .dsk{display:inline}
+/* v75: tombol status iuran rapi, kolom aksi setoran, latar blur menu bawah */
+.ikbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;flex-wrap:wrap}
+.ikbtn{display:flex;gap:8px;flex-wrap:wrap}
+.sac{white-space:nowrap}.sac .btn{margin-left:4px;min-width:34px;padding-left:8px;padding-right:8px}
+.bnavbg{display:none}
+@media(max-width:859px){
+ .ikbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ikbar>.small{grid-column:1/-1}
+ .ikbtn{display:contents}.ikbtn .btn{width:100%;justify-content:center;text-align:center}.ikbtn #ikAdd{grid-column:1/-1}
+ .bnavbg{display:block;position:fixed;left:0;right:0;bottom:0;height:calc(98px + env(safe-area-inset-bottom,0px));z-index:24;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:linear-gradient(to top,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 80%,transparent) 62%,transparent 100%);-webkit-mask-image:linear-gradient(to top,#000 0,#000 70%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 70%,transparent 100%)}
+}
