@@ -409,3 +409,7 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 - Tombol ✎ ubah setoran, tombol "Ubah" saldo awal, dan "Samakan dengan saldo akhir sebelumnya".
 - Perubahan di satu bulan otomatis menggeser saldo bulan-bulan sesudahnya (grafik ikut nyambung).
 - HP: baris tombol Status iuran dirapikan; latar blur di bawah menu melayang.
+
+## Tahap 76
+- Aturan & SOP: bab 3 ditulis ulang (biaya sosial Rp10.000/KK, sampah+sosial tiap rumah, santunan hanya KK aktif pembayar, bayar paling lambat tanggal 27). Tampilan minimalis; tombol Unduh PDF, Bagikan, Salin teks.
+- LPJ: grafik arus kas (batang + garis saldo), donut sumber pemasukan, batang pengeluaran per kategori, perbandingan dengan tahun lain, data evaluasi otomatis yang bisa disunting; ikut tercetak di PDF LPJ.
