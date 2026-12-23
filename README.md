@@ -417,3 +417,6 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 ## Tahap 77
 - Tombol × untuk pengeluaran di kartu kas bulanan (saldo bulan sesudahnya ikut bergeser).
 - PDF Aturan & SOP: teks rata kiri-kanan, simbol • untuk poin dan – untuk sub poin (tulis "-- " di awal baris untuk sub poin).
+
+## Tahap 78
+- Catat transaksi kas: kolom "Dari siapa / sumber" punya tombol "Pilih warga" (cari kepala keluarga dan anggota KK, atau tulis manual).
