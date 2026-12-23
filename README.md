@@ -413,3 +413,7 @@ Halaman penjualan baru (hero, masalah, fitur, sebelum-sesudah, 4 paket, WhatsApp
 ## Tahap 76
 - Aturan & SOP: bab 3 ditulis ulang (biaya sosial Rp10.000/KK, sampah+sosial tiap rumah, santunan hanya KK aktif pembayar, bayar paling lambat tanggal 27). Tampilan minimalis; tombol Unduh PDF, Bagikan, Salin teks.
 - LPJ: grafik arus kas (batang + garis saldo), donut sumber pemasukan, batang pengeluaran per kategori, perbandingan dengan tahun lain, data evaluasi otomatis yang bisa disunting; ikut tercetak di PDF LPJ.
+
+## Tahap 77
+- Tombol × untuk pengeluaran di kartu kas bulanan (saldo bulan sesudahnya ikut bergeser).
+- PDF Aturan & SOP: teks rata kiri-kanan, simbol • untuk poin dan – untuk sub poin (tulis "-- " di awal baris untuk sub poin).
