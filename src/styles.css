@@ -652,3 +652,6 @@ button.pnb{font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .evsvg .evax2{fill:var(--accent)}
 .evcard .row select,.evsel select{width:auto;max-width:190px}
 .sopb .sl::after{content:":"}
+.sopb li.sub{padding-left:36px;font-size:.88rem;margin-bottom:5px}
+.sopb li.sub::before{content:"–";left:18px}
+.sopb li:not(.sub)::before{content:"•"}
